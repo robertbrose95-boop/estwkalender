@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>FA ESTW Kalender 2026/27 • Ril 046.2502</title>
+  <meta name="description" content="Installierbare Kalender-App für die Funktionsausbildung zum Fahrdienstleiter ESTW (m/w/d) nach Ril 046.2502 (Sept 2026 – Okt 2027)." />
+  <meta name="theme-color" content="#1e2229" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ESTW Kalender" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            db: {
+              red: '#EC0016',
+              redDark: '#C50012',
+              anthracite: '#1E2229',
+              slate: '#2B303A',
+              steel: '#646F7D',
+              bg: '#F3F5F8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F3F5F8;
+      color: #1E2229;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar for clean look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-db-red selection:text-white">
+
+  <!-- TOP HEADER (DB Anthrazit + Rot-Akzent) -->
+  <header class="bg-db-anthracite text-white sticky top-0 z-30 shadow-lg border-b-4 border-db-red">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-db-red flex items-center justify-center shadow-md shrink-0">
+            <!-- Eisenbahn / Signal Icon -->
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="6" y="3" width="12" height="14" rx="3" />
+              <path d="M6 11h12M9 17l-2 4M15 17l2 4M9 7h.01M15 7h.01" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">FA Fahrdienstleiter ESTW</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-gray-200 border border-white/15">
+                Ril 046.2502
+              </span>
+            </div>
+            <p class="text-xs text-gray-300">Ablaufplan Sept 2026 – Okt 2027 • Netz Südwest</p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Gruppenfilter + PWA Install + ICS Export -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Gruppenfilter -->
+          <div class="flex items-center bg-db-slate rounded-xl px-2.5 py-1.5 border border-white/10">
+            <label for="groupSelect" class="text-xs font-medium text-gray-300 mr-1.5 hidden sm:inline">Gruppe:</label>
+            <select id="groupSelect" aria-label="Gruppe auswählen"
+              class="bg-transparent text-white text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1">
+              <option value="ALL" class="bg-db-anthracite text-white">Alle Gruppen</option>
+              <option value="1A" class="bg-db-anthracite text-white">Gruppe 1A (inkl. 1C/1D)</option>
+              <option value="2A" class="bg-db-anthracite text-white">Gruppe 2A (inkl. 2C/2D)</option>
+              <option value="1C" class="bg-db-anthracite text-white">Gruppe 1C</option>
+              <option value="2C" class="bg-db-anthracite text-white">Gruppe 2C</option>
+              <option value="3C" class="bg-db-anthracite text-white">Gruppe 3C</option>
+              <option value="4C" class="bg-db-anthracite text-white">Gruppe 4C</option>
+              <option value="5C" class="bg-db-anthracite text-white">Gruppe 5C</option>
+              <option value="6C" class="bg-db-anthracite text-white">Gruppe 6C</option>
+              <option value="1D" class="bg-db-anthracite text-white">Gruppe 1D</option>
+              <option value="2D" class="bg-db-anthracite text-white">Gruppe 2D</option>
+              <option value="3D" class="bg-db-anthracite text-white">Gruppe 3D</option>
+              <option value="4D" class="bg-db-anthracite text-white">Gruppe 4D</option>
+            </select>
+          </div>
+
+          <!-- ICS Kalender Export -->
+          <button id="exportAllIcsBtn" title="Gefilterten Kalender als .ics für Handy/Outlook herunterladen"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-db-slate hover:bg-white/15 text-white text-xs font-semibold border border-white/10 transition active:scale-95">
+            <svg class="w-4 h-4 text-gray-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span class="hidden md:inline">.ics Export</span>
+          </button>
+
+          <!-- PWA Install Button -->
+          <button id="installPwaBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-db-red hover:bg-db-redDark text-white text-xs font-bold shadow-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span>App installieren</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- ========================================================= -->
+    <!-- 1. PROMINENTE WOCHEN-WIDGET-ANSICHT (AKTUELLE WOCHE MO-SO) -->
+    <!-- ========================================================= -->
+    <section id="weekWidgetSection" class="bg-white rounded-2xl shadow-sm border border-gray-200/90 overflow-hidden">
+      <!-- Widget Header -->
+      <div class="bg-gradient-to-r from-db-anthracite via-db-slate to-db-anthracite text-white px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-db-red text-white font-bold text-xs shadow">
+            KW
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="widgetWeekTitle" class="text-sm sm:text-base font-bold tracking-tight">Wochen-Widget • KW --</h2>
+              <span id="widgetStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                Aktuelle Woche
+              </span>
+            </div>
+            <p id="widgetDateRange" class="text-xs text-gray-300">--.--.---- bis --.--.----</p>
+          </div>
+        </div>
+
+        <!-- Week Navigation -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="prevWeekBtn" aria-label="Vorherige Woche"
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95" title="Vorherige Woche">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button id="todayWeekBtn"
+            class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition active:scale-95">
+            Heute
+          </button>
+
+          <button id="jumpStartBtn"
+            class="px-3 py-1.5 rounded-xl bg-db-red hover:bg-db-redDark text-white text-xs font-semibold transition active:scale-95 shadow-sm">
+            Ausbildungsstart
+          </button>
+
+          <button id="nextWeekBtn" aria-label="Nächste Woche"
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition active:scale-95" title="Nächste Woche">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 7-Day Horizontal / Responsive Grid (Mo - So) -->
+      <div id="weekDaysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 bg-white">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. STEUERUNGSLEISTE: ANSICHTEN, SUCHE & KATEGORIE-FILTER  -->
+    <!-- ========================================================= -->
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-200/90 p-3.5 sm:p-4 space-y-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- View Switcher Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-gray-100 border border-gray-200/80 self-start w-full sm:w-auto">
+          <button data-view="widget" class="view-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white text-db-anthracite shadow-sm">
+            <svg class="w-4 h-4 text-db-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M3 10h18M9 4v16M15 4v16" />
+            </svg>
+            Wochen-Fokus
+          </button>
+          <button data-view="month" class="view-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-gray-600 hover:text-db-anthracite">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            Monatskalender
+          </button>
+          <button data-view="agenda" class="view-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-gray-600 hover:text-db-anthracite">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            Agenda / Liste
+          </button>
+        </div>
+
+        <!-- Live Search Input -->
+        <div class="relative flex-1 max-w-xl">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+          </div>
+          <input id="searchInput" type="search" placeholder="Suche nach Thema, Modul (z.B. 5.10), Trainer (Birinci, Rubey...) oder Ort..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-sm text-db-anthracite placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-db-red/30 focus:border-db-red transition" />
+          <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips & Stats -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-gray-100">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <button data-cat="ALL" class="cat-chip active px-3 py-1.5 rounded-xl text-xs font-semibold bg-db-anthracite text-white transition shrink-0">
+            Alle Termine
+          </button>
+          <button data-cat="theorie" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition shrink-0">
+            ● Theorie (T-Tage)
+          </button>
+          <button data-cat="praxis" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition shrink-0">
+            ● Praxistraining (PT)
+          </button>
+          <button data-cat="stw" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition shrink-0">
+            ● Stellwerk / Arbeitsplatz (Stw)
+          </button>
+          <button data-cat="pruefung" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition shrink-0">
+            ● Prüfungen / LEK
+          </button>
+          <button data-cat="frei" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition shrink-0">
+            ● Urlaub / Selbststudium
+          </button>
+        </div>
+
+        <div id="filterCounter" class="text-xs font-medium text-gray-500">
+          Lade Termine...
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. DYNAMISCHER HAUPTBEREICH (WIDGET-DETAILS / MONAT / LISTE) -->
+    <!-- ========================================================= -->
+
+    <!-- A) WOCHEN-FOKUS DETAIL-ANSICHT -->
+    <section id="viewWidgetContainer" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-bold text-db-anthracite">Termine der ausgewählten Woche im Detail</h3>
+        <span id="weekGroupNotice" class="text-xs text-gray-500"></span>
+      </div>
+      <div id="widgetDetailCards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Detailed cards for the selected week -->
+      </div>
+    </section>
+
+    <!-- B) MONATSKALENDER-ANSICHT -->
+    <section id="viewMonthContainer" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200/90 overflow-hidden">
+      <!-- Month Header -->
+      <div class="px-4 py-3.5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="prevMonthBtn" class="p-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-100 text-db-anthracite transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <h3 id="monthTitle" class="text-base sm:text-lg font-extrabold text-db-anthracite min-w-[170px] text-center">
+            September 2026
+          </h3>
+          <button id="nextMonthBtn" class="p-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-100 text-db-anthracite transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Quick Month Jump -->
+        <div class="flex items-center gap-2">
+          <select id="monthQuickSelect" aria-label="Monat direkt wählen"
+            class="px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-db-anthracite focus:outline-none focus:ring-2 focus:ring-db-red/30">
+          </select>
+        </div>
+      </div>
+
+      <!-- Weekday Headers -->
+      <div class="grid grid-cols-7 bg-gray-100/80 border-b border-gray-200 text-center text-[11px] sm:text-xs font-bold text-gray-600 py-2">
+        <div>Mo</div>
+        <div>Di</div>
+        <div>Mi</div>
+        <div>Do</div>
+        <div>Fr</div>
+        <div class="text-gray-400">Sa</div>
+        <div class="text-gray-400">So</div>
+      </div>
+
+      <!-- Calendar Days Grid -->
+      <div id="monthGrid" class="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-gray-100">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- C) AGENDA / LISTENANSICHT -->
+    <section id="viewAgendaContainer" class="hidden space-y-4">
+      <div id="agendaList" class="space-y-4">
+        <!-- Grouped by month, populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-gray-200 mt-10 py-4 px-4 text-center text-xs text-gray-500">
+    <p>Funktionsausbildung Fahrdienstleiter ESTW (m/w/d) nach Ril 046.2502 • Ablaufplan 01.09.2026 – 08.10.2027</p>
+    <p class="mt-1 text-[11px] text-gray-400">Offline-fähig als PWA • Alle Notizen & Gruppenfilter werden lokal auf deinem Gerät gespeichert.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: TERMIN-DETAILS, NOTIZEN & EINZEL-ICS-EXPORT        -->
+  <!-- ========================================================= -->
+  <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div id="modalHeader" class="px-5 py-4 bg-db-anthracite text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span id="modalBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-white/20">
+              THEORIE
+            </span>
+            <span id="modalCode" class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-black/30 text-gray-200">
+              T50
+            </span>
+            <span id="modalModule" class="text-xs text-gray-300 font-medium">
+              Modul 4-5
+            </span>
+          </div>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold leading-snug">
+            Termintitel
+          </h3>
+        </div>
+        <button id="closeModalBtn" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Date & Group -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200/80">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Datum & Wochentag</div>
+            <div id="modalDate" class="font-bold text-db-anthracite mt-0.5">Montag, 01.09.2026</div>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200/80">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Teilnehmer / Gruppe</div>
+            <div id="modalGroups" class="font-bold text-db-anthracite mt-0.5">Alle Gruppen</div>
+          </div>
+        </div>
+
+        <!-- Trainer & Location -->
+        <div class="space-y-2.5">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-blue-50/50 border border-blue-100">
+            <svg class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-600/80">Trainer / Leitung</div>
+              <div id="modalTrainer" class="font-semibold text-gray-900 mt-0.5">Süleyman Birinci</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700/80">Veranstaltungsort / Raum</div>
+              <div id="modalLocation" class="font-semibold text-gray-900 mt-0.5">Karlsruhe, Hinterm Hauptbahnhof 5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Besonderheiten / Hinweise -->
+        <div id="modalHintBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+          <div class="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-amber-800 mb-1">
+            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            Wichtiger Hinweis / Ausrüstung
+          </div>
+          <p id="modalHintText" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+
+        <!-- Personal Note -->
+        <div class="pt-1">
+          <label for="modalNoteInput" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+            Meine persönliche Notiz (wird lokal gespeichert)
+          </label>
+          <textarea id="modalNoteInput" rows="3" placeholder="Eigene Erinnerungen, Fahrgemeinschaft, Lernstoff oder Raumdetails notieren..."
+            class="w-full rounded-xl border border-gray-200 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-db-red/30 focus:border-db-red"></textarea>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-5 py-3.5 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="downloadSingleIcsBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-gray-300 hover:bg-gray-100 text-db-anthracite text-xs font-bold transition">
+          <svg class="w-4 h-4 text-db-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          In Kalender speichern (.ics)
+        </button>
+
+        <button id="saveNoteBtn"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-db-red hover:bg-db-redDark text-white text-xs font-bold shadow-sm transition">
+          Notiz speichern & schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: PWA INSTALLATIONSANLEITUNG (ANDROID / IOS / DESKTOP) -->
+  <!-- ========================================================= -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden">
+      <div class="px-5 py-4 bg-db-anthracite text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-db-red flex items-center justify-center font-bold text-xs">PWA</span>
+          <h3 class="font-bold text-base">Als App installieren</h3>
+        </div>
+        <button id="closeInstallModalBtn" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-gray-700">
+        <p class="leading-relaxed">
+          Du kannst diesen ESTW-Ausbildungskalender direkt auf deinem Smartphone-Startbildschirm oder Desktop installieren – inklusive Offline-Zugriff.
+        </p>
+
+        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <p class="font-bold text-emerald-900 mb-2">Direkt-Installation verfügbar!</p>
+          <button id="triggerNativeInstallBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+            Jetzt auf Gerät installieren
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+            <div class="font-bold text-db-anthracite mb-1">📱 iPhone / iPad (Safari)</div>
+            <ol class="list-decimal list-inside space-y-1 text-gray-600">
+              <li>Unten (oder oben) auf das <strong>Teilen-Symbol</strong> tippen.</li>
+              <li>Nach unten scrollen und <strong>„Zum Home-Bildschirm“</strong> wählen.</li>
+              <li>Oben rechts auf <strong>„Hinzufügen“</strong> tippen.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+            <div class="font-bold text-db-anthracite mb-1">🤖 Android (Chrome / Edge)</div>
+            <ol class="list-decimal list-inside space-y-1 text-gray-600">
+              <li>Oben rechts auf das <strong>Drei-Punkte-Menü (⋮)</strong> tippen.</li>
+              <li><strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong> wählen.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-gray-50 border-t border-gray-200 text-right">
+        <button id="closeInstallModalFooterBtn" class="px-4 py-2 rounded-xl bg-db-anthracite text-white text-xs font-bold">
+          Verstanden
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-db-anthracite text-white text-xs font-semibold shadow-xl border border-white/10">
+    Hinweis
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: DATENBANK, PWA-MANIFEST/SW, KALENDER-LOGIK    -->
+  <!-- ========================================================= -->
+  <script>
+    /*************************************************************************
+     * 1. PWA SETUP (DYNAMISCHES WEB-APP-MANIFEST & SERVICE WORKER)
+     *************************************************************************/
+    (function setupPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="112" fill="#1E2229"/>
+          <rect x="0" y="0" width="512" height="28" fill="#EC0016"/>
+          <rect x="136" y="88" width="240" height="264" rx="48" fill="none" stroke="#FFFFFF" stroke-width="28"/>
+          <line x1="136" y1="220" x2="376" y2="220" stroke="#FFFFFF" stroke-width="28"/>
+          <circle cx="196" cy="156" r="18" fill="#EC0016"/>
+          <circle cx="316" cy="156" r="18" fill="#EC0016"/>
+          <line x1="192" y1="352" x2="152" y2="424" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round"/>
+          <line x1="320" y1="352" x2="360" y2="424" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round"/>
+        </svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+        const manifest = {
+          name: 'FA ESTW Kalender 2026/27 (Ril 046.2502)',
+          short_name: 'ESTW Kalender',
+          description: 'Ausbildungsplan Funktionsausbildung Fahrdienstleiter ESTW Sept 2026 – Okt 2027',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#F3F5F8',
+          theme_color: '#1E2229',
+          orientation: 'any',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        // Apple touch icon
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+
+        // Inline Service Worker registration if supported over http/https
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'estw-kalender-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              e.respondWith(
+                caches.match(e.request).then((cached) => cached || fetch(e.request).catch(() => cached))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA Manifest/SW Hinweis:', err);
+      }
+    })();
+
+    /*************************************************************************
+     * 2. VOLLSTÄNDIGE TERMINDATENBANK AUS DEM PDF (SEPT 2026 – OKT 2027)
+     * Kategorien: 'theorie', 'praxis', 'stw', 'pruefung', 'frei'
+     *************************************************************************/
+    const EVENTS = [
+      // --- SEPTEMBER 2026 ---
+      { date: '2026-09-01', code: 'EF', cat: 'theorie', mod: '0', title: 'Begrüßung im Netz & Einführungswoche DB InfraGO AG – Tag 1', trainer: 'Führungskraft, HR BP & Sandra Ebert', location: 'BZ Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 3-A-001', groups: ['ALL'], hint: 'Ausbildungsstart Funktionsausbildung Fdl ESTW nach Ril 046.2502.' },
+      { date: '2026-09-02', code: 'EF', cat: 'theorie', mod: '0', title: 'Einführungswoche DB InfraGO AG – Tag 1 (Fortsetzung)', trainer: 'Sandra Ebert', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 3-A-001', groups: ['ALL'], hint: '' },
+      { date: '2026-09-03', code: 'EF', cat: 'theorie', mod: '0', title: 'Einführungswoche DB InfraGO AG – Tag 2', trainer: 'Mathias Wolf', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 3-A-001', groups: ['ALL'], hint: '' },
+      { date: '2026-09-04', code: 'EF', cat: 'theorie', mod: '0', title: 'Einführungswoche DB InfraGO AG – Tag 3: Ankommen@InfraGO', trainer: 'Online-Veranstaltung', location: 'Online (Ankommen@InfraGO)', groups: ['ALL'], hint: 'Digitale Teilnahme.' },
+      { date: '2026-09-07', code: 'EF', cat: 'theorie', mod: '0', title: 'Einführungswoche Tag 4: Bahn BKK & Lernerfolge', trainer: 'Mathias Wolf', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, EG, Raum Gleis gesamt (0522-0524)', groups: ['ALL'], hint: '' },
+      { date: '2026-09-08', code: 'T1', cat: 'theorie', mod: '1.1-1.3', title: 'Rolle des Fdl im Verbundsystem Bahn, Mitarbeiter im Bahnbetrieb, Regelwerk/SMS', trainer: 'Andre Schülting', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-09-09', code: 'T2', cat: 'theorie', mod: '1.4-1.6', title: 'Innerbetriebliches Regelwerk, (Aufsichts-)Behörden, Sicherheitsbewusstsein', trainer: 'Andre Schülting', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-09-10', code: 'T3', cat: 'theorie', mod: '1.7', title: 'Begriffe im Bahnbetrieb', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-09-11', code: 'T4', cat: 'theorie', mod: '1.7-1.8', title: 'Begriffe im Bahnbetrieb, Signale und Signalsystem', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-09-14', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter / Stellwerk', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-15', code: 'T5', cat: 'theorie', mod: '1.8-1.9', title: 'Signale und Signalsystem, Oberleitung', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-09-16', code: 'T6', cat: 'theorie', mod: '1.10', title: 'Lerngang in einem Bahnhof', trainer: 'Süleyman Birinci', location: 'Karlsruhe (Bahnhof / Raum 3. OG 0231)', groups: ['ALL'], hint: 'Lerngang in einem Bahnhof – festes Schuhwerk & Warnweste bereithalten.' },
+      { date: '2026-09-17', code: 'T7', cat: 'theorie', mod: '1.11-1.12', title: 'Verständigung im Bahnbetrieb, Grundlagen GSM-R, Bahnübergänge – GeFo-Anlage', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Süleyman Birinci / Arbeitsplatz', location: 'Gr 1A: Karlsruhe Raum 3. OG 0231 | Gr 2A: Raum 3. OG 0223 / Arbeitsplatz', groups: ['1A', '2A'], hint: 'GeFo-Sim erforderlich.' },
+      { date: '2026-09-18', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-21', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-22', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-23', code: 'Stw/T7', cat: 'praxis', mod: '1.12', title: 'Gr 1A: GeFo-Anlage / T7 | Gr 2A: Zusatzarbeitsplatztag', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Arbeitsplatz', location: 'Gr 1A: Karlsruhe Raum 3. OG 0223 | Gr 2A: Arbeitsplatz', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-09-24', code: 'T8', cat: 'theorie', mod: '1.13', title: 'Signalkunde (Modellbahn)', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Praxisübung an der Modellbahn.' },
+      { date: '2026-09-25', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-28', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-29', code: 'Stw', cat: 'stw', mod: '1', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-09-30', code: 'T9', cat: 'theorie', mod: '1.13-1.14', title: 'Signalkunde, Zugbeeinflussungssysteme', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+
+      // --- OKTOBER 2026 ---
+      { date: '2026-10-01', code: 'T10', cat: 'theorie', mod: '1.15-1.16', title: 'Fahrpläne, Züge des Gelegenheitsverkehrs', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-10-02', code: 'T11', cat: 'frei', mod: '1.17', title: 'Lernschleife Modul 1 – Selbststudium (Lernen von wo Du willst)', trainer: 'Selbststudium', location: 'Ort frei wählbar / Homeoffice', groups: ['ALL'], hint: 'Selbstgesteuertes Lernen & Wiederholen für LEK 1.' },
+      { date: '2026-10-05', code: 'T12', cat: 'pruefung', mod: '1.18', title: 'Auswertung 1.17 danach LEK 1 (Lernerfolgskontrolle 1)', trainer: 'Janina Schülting', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 1 Prüfungstag!' },
+      { date: '2026-10-06', code: 'Wdh.', cat: 'theorie', mod: '1', title: 'Optional: Zusatz Wiederholung Modul 1', trainer: 'Janina Schülting', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Optionale Vertiefung zu Modul 1.' },
+      { date: '2026-10-07', code: 'T13', cat: 'theorie', mod: '2.2', title: 'Grundlagen Rangieren', trainer: 'Andre Schülting', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-10-08', code: 'T14', cat: 'theorie', mod: '2.1+2.3', title: 'Auswertung LEK 1, Schutzziele', trainer: 'Andre Schülting', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-10-09', code: 'T15', cat: 'theorie', mod: '2.4', title: 'Vorbedingungen zur Zulassung einer Zugfahrt & Einweisung KI-Assistent', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Inkl. Einweisung in den KI-Assistenten.' },
+      { date: '2026-10-12', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-10-13', code: 'T16', cat: 'theorie', mod: '2.4', title: 'Vorbedingungen zur Zulassung einer Zugfahrt (Vertiefung)', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-10-14', code: 'T17', cat: 'theorie', mod: '2.5', title: 'Sicherung der Zugfahrten auf der freien Strecke und Zugmeldeverfahren', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-10-15', code: '1 PT', cat: 'praxis', mod: '2.5', title: 'Rollenspiel / Gruppenübung Zugmeldungen (Modellbahn)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 3. OG 0231 | Gr 2A: Raum 3. OG 0232 (Hinterm Hbf 5)', groups: ['1A', '2A'], hint: 'Verprobung KI-Assistent Session 2 (60 Min) auf dem Stellwerk.' },
+      { date: '2026-10-16', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-10-19', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-10-20', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag (Fragerunde KI-Assistent 13:00–13:30 Uhr)', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: 'Fragerunde KI-Assistent von 13:00–13:30 Uhr.' },
+      { date: '2026-10-21', code: 'Stw', cat: 'praxis', mod: '2', title: 'Praxis mechanisches Stellwerk (flexibler Tag)', trainer: 'Praxisanleiter', location: 'Mechanisches Stellwerk / Arbeitsplatz', groups: ['ALL'], hint: 'Der Tag ist flexibel planbar.' },
+      { date: '2026-10-22', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-10-23', code: 'T18', cat: 'pruefung', mod: '2.6-2.7', title: 'Örtliche Einweisung, Wiederholung Lernschleife, Durchführung LEK 2', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 2 Prüfung!' },
+      { date: '2026-10-26', code: '2 PT', cat: 'praxis', mod: '2.9', title: 'Eisenbahnbetriebsfeld Darmstadt oder 2D Simulation mech. Stellwerk', trainer: 'Fachtrainer Stellwerkspersonal EBD', location: 'Eisenbahnbetriebsfeld Darmstadt, Mainzer Str. 128, 64293 Darmstadt', groups: ['ALL'], hint: 'Exkursion / Simulation in Darmstadt.' },
+      { date: '2026-10-27', code: '3 PT', cat: 'praxis', mod: '2.9', title: 'Eisenbahnbetriebsfeld Darmstadt oder 2D Simulation mech. Stellwerk', trainer: 'Fachtrainer Stellwerkspersonal EBD', location: 'Eisenbahnbetriebsfeld Darmstadt, Mainzer Str. 128, 64293 Darmstadt', groups: ['ALL'], hint: '' },
+      { date: '2026-10-28', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-10-29', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag (Fragerunde KI-Assistent 13:00–13:30 Uhr)', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: 'Fragerunde KI-Assistent 13:00–13:30 Uhr.' },
+      { date: '2026-10-30', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+
+      // --- NOVEMBER 2026 ---
+      { date: '2026-11-02', code: 'Wdh.', cat: 'theorie', mod: '2', title: 'Optional: Zusatz Wiederholung Modul 2 & Übergabe Lerntagebücher KI-Assistent', trainer: 'Andre Schülting + Austausch M. Wolf', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Übergabe der Lerntagebücher zum KI-Assistenten.' },
+      { date: '2026-11-03', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-11-04', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-11-05', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-11-06', code: 'Stw', cat: 'stw', mod: '2', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-11-09', code: 'T19', cat: 'theorie', mod: '3.1-3.2', title: 'Auswertung LEK 2, Grundlagen ESTW – Aufbau und Einrichtungen eines ESTW kennen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 3: ESTW-Grundlagen!' },
+      { date: '2026-11-10', code: 'Stw', cat: 'stw', mod: '3', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-11-11', code: 'T20', cat: 'theorie', mod: '3.2', title: 'Grundlagen ESTW – Aufbau und Einrichtungen eines ESTW kennen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-11-12', code: '4 PT', cat: 'praxis', mod: '3.2', title: 'Praxistraining APT4: Aufbau und Einrichtungen eines ESTW kennen', trainer: 'Gr 1A: Katarina Al Gejer | Gr 2A: Süleyman Birinci', location: 'Gr 1A: Karlsruhe Schwarzwaldstr. 86, 4. OG, Raum 4-C-034 | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-11-13', code: 'T21', cat: 'theorie', mod: '3.3', title: 'Gleisfreimeldeanlagen – Bauformen und Wirkungsweise beschreiben', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-11-17', code: 'T21b', cat: 'theorie', mod: '3.3', title: 'Gleisfreimeldeanlagen beschreiben (Vertiefung)', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-11-18', code: 'T22', cat: 'theorie', mod: '3.4', title: 'Bedienung eines ESTW – Grundsätze der ESTW-Bedienung auf der Berü und Lupe', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-11-19', code: 'T23', cat: 'theorie', mod: '3.5', title: 'Funktionsweisen von Weichen und Handverschluss', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-11-20', code: '5 PT', cat: 'praxis', mod: '3.4', title: 'Bedienung eines ESTW auf der Berü und Lupe beschreiben (PT 5)', trainer: 'Gr 1A: Andrea Blum | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Schwarzwaldstr. 86, 4-C-034 | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-11-23', code: 'Praxis', cat: 'praxis', mod: '3.6', title: 'Gr 1A: Lerngang Weichen/Handverschluss & BÜ (Ludwigshafen) | Gr 2A: Arbeitsplatz', trainer: 'Gr 1A: Jürgen Hatzner (Beginn 9:15 Uhr) | Gr 2A: Arbeitsplatz', location: 'Gr 1A: Ludwigshafen (Rhein), Oskar-Vongerichten-Str. 7b, Container U-Raum 5 | Gr 2A: Arbeitsplatz', groups: ['1A', '2A'], hint: 'ACHTUNG Gr 1A: Warnweste & festes, den Fuß umschließendes Schuhwerk mit rutschsicherer Sohle! Kleidung kann mit Öl verschmiert werden.' },
+      { date: '2026-11-24', code: 'Praxis', cat: 'praxis', mod: '3.6', title: 'Gr 2A: Lerngang Weichen/Handverschluss & BÜ (Ludwigshafen) | Gr 1A: Arbeitsplatz', trainer: 'Gr 2A: Jürgen Hatzner (Beginn 9:15 Uhr) | Gr 1A: Arbeitsplatz', location: 'Gr 2A: Ludwigshafen (Rhein), Oskar-Vongerichten-Str. 7b, Container U-Raum 5 | Gr 1A: Arbeitsplatz', groups: ['1A', '2A'], hint: 'ACHTUNG Gr 2A: Warnweste & festes, den Fuß umschließendes Schuhwerk mit rutschsicherer Sohle! Kleidung kann mit Öl verschmiert werden.' },
+      { date: '2026-11-25', code: 'T25', cat: 'theorie', mod: '3.7', title: 'Zusammensetzung einer Fahrstraße, Darstellung von Zugstraßen auf der Berü und Lupe', trainer: 'Süleyman Birinci (Gr 1A) / Lukas Rubey (Gr 2A)', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231 / Container U-Raum', groups: ['1A', '2A'], hint: 'Hinweis: Warnweste & feste Schuhe bei Außen-/Praxisanteilen beachten.' },
+      { date: '2026-11-26', code: '6 PT', cat: 'praxis', mod: '3.7', title: 'Zusammensetzung einer Fahrstraße, Darstellung von Zugstraßen auf der Berü und Lupe (PT 6)', trainer: 'Gr 1A: Andrea Blum | Gr 2A: Lukas Rubey', location: 'Gr 1A: Karlsruhe Schwarzwaldstr. 86, 4-C-034 | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-11-27', code: 'Stw', cat: 'stw', mod: '3', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+
+      // --- DEZEMBER 2026 ---
+      { date: '2026-12-01', code: 'T26 / 7 PT', cat: 'theorie', mod: '3.7-3.8', title: 'Einstellen und Auflösen von Zug- und Rangierstraßen & Elemente des Lageplans im ESTW', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 3. OG 0231 / 4-C-034 | Gr 2A: Raum 3. OG 0232 (Hinterm Hbf 5)', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-12-02', code: 'T27 / 7 PT', cat: 'praxis', mod: '3.7-3.8', title: 'Inhalte und Elemente des Lageplans im ESTW kennen & PT 7 Zug-/Rangierstraßen', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231 / 0232 & Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-12-03', code: 'Stw', cat: 'stw', mod: '3', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2026-12-04', code: 'T28', cat: 'theorie', mod: '3.9', title: 'Bauformen und Wirkungsweise des Streckenblocks beschreiben und anwenden', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-12-07', code: '8 PT', cat: 'praxis', mod: '3.9', title: 'Bauformen und Wirkungsweise des Streckenblocks beschreiben und anwenden (PT 8)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Schwarzwaldstr. 86, 4. OG, Raum 4-C-034 | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '' },
+      { date: '2026-12-08', code: 'T29', cat: 'theorie', mod: '3.10', title: 'Bauformen und Wirkungsweise BÜ-Sicherungsanlagen beschreiben und anwenden', trainer: 'Süleyman Birinci (Unterstützung Andrea Blum / Lukas Rubey)', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231 / Schwarzwaldstr. 4-C-034', groups: ['ALL'], hint: '' },
+      { date: '2026-12-09', code: '9 PT', cat: 'praxis', mod: '3.11', title: 'Bedienen eines ESTW, Regelbetrieb durchführen (2er-Gruppen C)', trainer: 'Gr 1C: Andrea Blum | Gr 2C: Lukas Rubey | Gr 3C: Katarina Al Gejer | Gr 4–6C: Arbeitsplatz', location: 'Gr 1C: Karlsruhe 4-C-034 | Gr 2C: Raum 3. OG 0232 | Gr 3C: Stuttgart-Feuerbach Steiermärker Str. 3-5, 2. OG ESTW-Raum', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: 'Gruppenaufteilung in 2er-Gruppe C.' },
+      { date: '2026-12-10', code: '9 PT', cat: 'praxis', mod: '3.11', title: 'Bedienen eines ESTW, Regelbetrieb durchführen (2er-Gruppen C)', trainer: 'Gr 4C: Andrea Blum | Gr 5C: Andre Schülting | Gr 1,2,3,6C: Arbeitsplatz', location: 'Gr 4C: Karlsruhe 4-C-034 | Gr 5C: Raum 2 E 23.1, Schwarzwaldstr. 82 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: 'Gruppenaufteilung in 2er-Gruppe C.' },
+      { date: '2026-12-11', code: '9 PT', cat: 'praxis', mod: '3.11', title: 'Bedienen eines ESTW, Regelbetrieb durchführen (2er-Gruppen C)', trainer: 'Gr 6C: Friederike Adams | Gr 1–5C: Arbeitsplatz', location: 'Gr 6C: Karlsruhe Raum 3. OG 0232, Hinterm Hbf 5 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2026-12-12', code: '10 PT', cat: 'praxis', mod: '3.11', title: 'Bedienen eines ESTW, Regelbetrieb durchführen (Samstag-Schicht PT 10)', trainer: 'Gr 1C: Süleyman Birinci | Gr 5C: Max Zeibig', location: 'Gr 1C: Karlsruhe 4-C-034 | Gr 5C: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1C', '5C'], hint: '' },
+      { date: '2026-12-14', code: '10 PT', cat: 'praxis', mod: '3.11', title: 'Bedienen eines ESTW, Regelbetrieb durchführen (2er-Gruppen C)', trainer: 'Gr 6C: Friederike Adams | Gr 2C: Süleyman Birinci | Gr 3C: Max Zeibig | Gr 1,4,5C: Arbeitsplatz', location: 'Gr 6C: Raum 3. OG 0232 | Gr 2C: Schwarzwaldstr. 86, 4. OG | Gr 3C: Raum 2 E 23.1', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2026-12-15', code: '10 PT', cat: 'praxis', mod: '3.11', title: 'Bedienen eines ESTW, Regelbetrieb durchführen (2er-Gruppen C)', trainer: 'Gr 4C: Max Zeibig | Gr 1,2,3,5,6C: Arbeitsplatz', location: 'Gr 4C: Raum 2 E 23.1, Schwarzwaldstr. 82 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2026-12-16', code: 'T30', cat: 'theorie', mod: '3.12', title: 'Besondere Einrichtungen des ESTW', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2026-12-17', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 1', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-18', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 2', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-21', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 3', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-22', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 4', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-23', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 5', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-24', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Heiligabend / Abbau Urlaub', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2026-12-25', code: 'Feiertag', cat: 'frei', mod: '-', title: '1. Weihnachtsfeiertag', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2026-12-28', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 7', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-29', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 8', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-30', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 9', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2026-12-31', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Silvester / Abbau Urlaub Tag 10', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+
+      // --- JANUAR 2027 ---
+      { date: '2027-01-01', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Neujahr', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-01-04', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 1 (2027)', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-01-05', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 2 (2027)', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-01-06', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Heilige Drei Könige (Feiertag BW)', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-01-07', code: '11 PT', cat: 'praxis', mod: '3.12', title: 'Besondere Einrichtungen des ESTW (PT 11)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Schwarzwaldstr. 86, 4. OG | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-01-08', code: 'T31', cat: 'pruefung', mod: '3.13-3.15', title: 'Führerstandsmitfahrt Tf, Lernschleife Regelbetrieb und Durchführung LEK 3', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 3 / ggf. Führerstandssimulator.' },
+      { date: '2027-01-11', code: 'T32', cat: 'theorie', mod: '3.16', title: 'Netzdisposition / Betriebszentrale', trainer: 'Trainer Netzdisposition', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-01-12', code: 'Stw 1', cat: 'stw', mod: '3.20', title: 'Praxis Stellwerk / Arbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-01-13', code: 'T33', cat: 'theorie', mod: '3.17-3.18', title: 'Zugnummernmeldeanlage', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-01-14', code: 'T34', cat: 'theorie', mod: '3.19', title: 'Funktionsweise der Zuglenkung', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-01-15', code: 'T35', cat: 'theorie', mod: '3', title: 'Zusatz Wiederholung Modul 3', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-01-18', code: '12 PT', cat: 'praxis', mod: '3.21', title: 'Vorbereitung auf Zwischenprüfung, Feedbackgespräch (3er-Gruppen D)', trainer: 'Gr 1D: Lukas Rubey | Gr 2D: Max Zeibig | Gr 3D: Thorsten Henkel', location: 'Gr 1D: Raum 0232 | Gr 2D: ESTW-Raum 4. OG 4-C-034 Schwarzwaldstr. 86 | Gr 3D: Raum 2 E 23.1', groups: ['1D', '2D', '3D', '4D'], hint: 'Gruppenaufteilung in 3er-Gruppe D.' },
+      { date: '2027-01-19', code: '12PT/13PT', cat: 'praxis', mod: '3.21', title: 'Vorbereitung auf Zwischenprüfung, Feedbackgespräch (3er-Gruppen D)', trainer: 'Gr 4D: Lukas Rubey | Gr 1D: Max Zeibig | Gr 2D: Thorsten Henkel', location: 'Gr 4D: Raum 0232 | Gr 1D: ESTW-Raum 4-C-034 | Gr 2D: Raum 2 E 23.1', groups: ['1D', '2D', '3D', '4D'], hint: 'Gruppenaufteilung in 3er-Gruppe D.' },
+      { date: '2027-01-20', code: '13 PT', cat: 'praxis', mod: '3.21', title: 'Vorbereitung auf Zwischenprüfung, Feedbackgespräch (3er-Gruppen D)', trainer: 'Gr 3D: Süleyman Birinci | Gr 4D: Max Zeibig | Gr 1D: Thorsten Henkel', location: 'Gr 3D: Raum 0232 | Gr 4D: ESTW-Raum 4-C-034 | Gr 1D: Raum 2 E 23.1', groups: ['1D', '2D', '3D', '4D'], hint: '' },
+      { date: '2027-01-21', code: '13PT Zus.', cat: 'praxis', mod: '3.21', title: 'Vorbereitung auf Zwischenprüfung, Feedbackgespräch (3er-Gruppen D)', trainer: 'Gr 2D: Süleyman Birinci | Gr 3D: Max Zeibig | Gr 4D: Thorsten Henkel', location: 'Gr 2D: Raum 0232 | Gr 3D: ESTW-Raum 4-C-034 | Gr 4D: Raum 2 E 23.1', groups: ['1D', '2D', '3D', '4D'], hint: '' },
+      { date: '2027-01-22', code: 'ZP / BEST', cat: 'pruefung', mod: '3.20-3.22', title: 'Zwischenprüfung & Praxisprüfung an BEST / Stellwerk beobachten', trainer: 'Prüfungskommission / Fachtrainer', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232 / Arbeitsplatz', groups: ['ALL'], hint: 'Zwischenprüfung & Einzelprüfung an BEST (2 Std. je Teilnehmer).' },
+      { date: '2027-01-25', code: 'PR ZP', cat: 'pruefung', mod: '3.22', title: 'Einzelprüfung Zwischenprüfung an BEST (Tag 1)', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: '2 Stunden je Teilnehmer.' },
+      { date: '2027-01-26', code: 'PR ZP', cat: 'pruefung', mod: '3.22', title: 'Einzelprüfung Zwischenprüfung an BEST (Tag 2)', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: '2 Stunden je Teilnehmer.' },
+      { date: '2027-01-27', code: 'PR ZP', cat: 'pruefung', mod: '3.22', title: 'Einzelprüfung Zwischenprüfung an BEST (Tag 3)', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: '2 Stunden je Teilnehmer.' },
+      { date: '2027-01-28', code: 'PR ZP', cat: 'pruefung', mod: '3.22', title: 'Einzelprüfung Zwischenprüfung an BEST (Tag 4)', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: '2 Stunden je Teilnehmer.' },
+      { date: '2027-01-29', code: 'PR ZP', cat: 'pruefung', mod: '3.22', title: 'Einzelprüfung Zwischenprüfung an BEST (Tag 5)', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: '2 Stunden je Teilnehmer.' },
+
+      // --- FEBRUAR 2027 ---
+      { date: '2027-02-01', code: 'Stw', cat: 'stw', mod: '3.20', title: 'Praxis Stellwerk: Bedienung von ZN, Zuglenkung und GSM-R-Endgerät im ESTW beobachten', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / ESTW Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-02-02', code: 'Wdh.', cat: 'theorie', mod: '3', title: 'Optional: Zusatz Wiederholung Modul 3 / Auswertung Zwischenprüfung', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: '' },
+      { date: '2027-02-03', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 3', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-02-04', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 4', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-02-05', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 5', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-02-08', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 6', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-02-09', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 7', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-02-10', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 8', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-02-11', code: 'Stw', cat: 'stw', mod: '3', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-02-12', code: 'T36', cat: 'theorie', mod: '4.1', title: 'Sperren von Gleisen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 4.' },
+      { date: '2027-02-15', code: '14 PT', cat: 'praxis', mod: '4.1', title: 'Sperren von Gleisen (PT 14)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-02-16', code: 'T37', cat: 'theorie', mod: '5.1-5.3', title: 'Abweichungen vom Fahrplan für Zugmeldestellen, Auswertung ZP-Fragen, Zugfahrt mit bes. Auftrag', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum EG-0528 | Signal', groups: ['ALL'], hint: 'Start Modul 5.' },
+      { date: '2027-02-17', code: 'T38', cat: 'theorie', mod: '5.3', title: 'Zugfahrt mit besonderem Auftrag – Grundlagen / der schriftliche Befehl', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-02-18', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-02-19', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-02-22', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-02-23', code: '15 PT', cat: 'praxis', mod: '5.3', title: 'Zugfahrt mit besonderem Auftrag – Grundlagen / der schriftliche Befehl (Praxistraining)', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: 'Praxistraining Befehl mit 12 Teilnehmern.' },
+      { date: '2027-02-24', code: 'T39', cat: 'theorie', mod: '5.3', title: 'Zugfahrt mit besonderem Auftrag – Grundlagen / der schriftliche Befehl', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: '' },
+      { date: '2027-02-25', code: '16 PT', cat: 'praxis', mod: '5.3', title: 'Zugfahrt mit besonderem Auftrag – der schriftliche Befehl (PT 16)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: Raum 3. OG 0232', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern (Gruppe A).' },
+      { date: '2027-02-26', code: 'T40', cat: 'theorie', mod: '5.4', title: 'Arbeits- und Störungsbuch', trainer: 'Süleyman Birinci + Austausch M. Wolf', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: '' },
+
+      // --- MÄRZ 2027 ---
+      { date: '2027-03-01', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-03-02', code: 'T41', cat: 'theorie', mod: '5.5', title: 'Zugfahrten mit besonderem Auftrag auf die freie Strecke / Räumungsprüfung', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-03-03', code: 'T42', cat: 'theorie', mod: '5.5', title: 'Zugfahrten mit besonderem Auftrag auf die freie Strecke / Räumungsprüfung', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-03-04', code: 'Wdh.', cat: 'pruefung', mod: '3', title: 'Optional: Prüfungsvorbereitung Zwischenprüfung für Wiederholer', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: 'Für Wiederholer der Zwischenprüfung.' },
+      { date: '2027-03-05', code: '17 PT', cat: 'praxis', mod: '5.5', title: 'Zugfahrten mit besonderem Auftrag auf die freie Strecke / Räumungsprüfung (PT 17)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 3. OG 0232 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-03-08', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-03-09', code: 'Stw', cat: 'stw', mod: '5.5', title: 'Praxis: Zugfahrten mit besonderem Auftrag auf die freie Strecke / Räumungsprüfung', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-03-10', code: '18 PT', cat: 'praxis', mod: '5.5', title: 'Zugfahrten mit besonderem Auftrag auf die freie Strecke / Räumungsprüfung (PT 18)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Andrea Blum', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-03-11', code: 'Stw', cat: 'stw', mod: '5.5', title: 'Praxis: Zugfahrten mit besonderem Auftrag auf die freie Strecke / Räumungsprüfung', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-03-12', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-03-15', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-03-16', code: 'Stw / Wdh ZP', cat: 'pruefung', mod: '3', title: 'Zusatzarbeitsplatztag / Wiederholung Zwischenprüfung (4 Wo. nach ZP)', trainer: 'Daniel Obergfell, Stefan Schrauth, Markus Gänger', location: 'Karlsruhe, 4. OG, Raum 4-C-034 (klein) / Arbeitsplatz', groups: ['ALL'], hint: 'Wiederholungstermin Zwischenprüfung.' },
+      { date: '2027-03-17', code: 'T43', cat: 'pruefung', mod: '5.6-5.7', title: 'LEK 4 & Fehler und Störungen an Signalen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 4 Prüfung!' },
+      { date: '2027-03-18', code: 'T44', cat: 'theorie', mod: '5.8-5.9', title: 'Auswertung LEK 4, Störungen an der selbsttätigen Gleisfreimeldeanlage', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-03-19', code: '19 PT', cat: 'praxis', mod: '5.7', title: 'Fehler und Störungen an Signalen (PT 19)', trainer: 'Gr 1A: Michael Jost | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-03-22', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 9', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-03-23', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 10', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-03-24', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 11', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-03-25', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 12', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-03-26', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Karfreitag', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-03-29', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Ostermontag', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-03-30', code: '20 PT', cat: 'praxis', mod: '5.9', title: 'Störungen an der selbsttätigen Gleisfreimeldeanlage (PT 20)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Katarina Al Gejer', location: 'Gr 1A: Karlsruhe Raum 3. OG 0232, Hinterm Hbf 5 | Gr 2A: Stuttgart Steiermärker Str. 3-5, ESTW-Raum 2. OG', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-03-31', code: '21 PT', cat: 'praxis', mod: '5.9', title: 'Störungen an der selbsttätigen Gleisfreimeldeanlage (PT 21)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Katarina Al Gejer', location: 'Gr 1A: Karlsruhe Raum 3. OG 0232, Hinterm Hbf 5 | Gr 2A: Stuttgart Steiermärker Str. 3-5, ESTW-Raum 2. OG', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+
+      // --- APRIL 2027 ---
+      { date: '2027-04-01', code: '22 PT', cat: 'praxis', mod: '5.9', title: 'Störungen an der selbsttätigen Gleisfreimeldeanlage – mittelbares Feststellen (PT 22)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Katarina Al Gejer', location: 'Gr 1A: Karlsruhe Raum 3. OG 0232, Hinterm Hbf 5 | Gr 2A: Stuttgart Steiermärker Str. 3-5, ESTW-Raum 2. OG', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-04-02', code: 'T45', cat: 'theorie', mod: '5.10', title: 'Störungen an Weichen und aufgehobene Signalabhängigkeit', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-04-05', code: '23 PT', cat: 'praxis', mod: '5.10', title: 'Störungen an Weichen und aufgehobene Signalabhängigkeit (PT 23)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Raum 3. OG 0232 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-04-06', code: '24 PT', cat: 'praxis', mod: '5.10', title: 'Gr 1A: Störungen an Weichen (PT 24) | Gr 2A: Arbeitsplatz', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Arbeitsplatz', location: 'Gr 1A: Karlsruhe Raum 3. OG 0232 | Gr 2A: Arbeitsplatz', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-04-07', code: 'T46', cat: 'theorie', mod: '5.11', title: 'Störungen an Bahnübergängen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: '' },
+      { date: '2027-04-08', code: '24 PT', cat: 'praxis', mod: '5.10', title: 'Gr 2A: Störungen an Weichen (PT 24) | Gr 1A: Arbeitsplatz', trainer: 'Gr 2A: Süleyman Birinci | Gr 1A: Arbeitsplatz', location: 'Gr 2A: Karlsruhe Raum 3. OG 0232 | Gr 1A: Arbeitsplatz', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-04-09', code: 'Stw', cat: 'stw', mod: '5.10', title: 'Praxis: Störungen an Weichen und aufgehobene Signalabhängigkeit', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-04-12', code: '25 PT', cat: 'praxis', mod: '5.11', title: 'Störungen an Bahnübergängen (PT 25)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-04-13', code: 'Stw', cat: 'stw', mod: '5', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-04-14', code: 'T47', cat: 'theorie', mod: '5.12', title: 'Benachrichtigung von Schrankenwärtern und Bahnübergangsposten', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '12 Teilnehmer in der Gruppe und Modellbahn.' },
+      { date: '2027-04-15', code: 'T48', cat: 'theorie', mod: '5.13', title: 'Störungen am Streckenblock', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-04-16', code: '26 PT', cat: 'praxis', mod: '5.13', title: 'Störungen am Streckenblock (PT 26)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Andrea Blum', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-04-19', code: 'T49', cat: 'pruefung', mod: '5.14-5.16', title: 'LEK 5+6 (Fallbearbeitung), Störungen an PZB-Streckeneinrichtungen, Lernschleife Modul 4', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: 'LEK 5+6 Fallbearbeitung!' },
+      { date: '2027-04-20', code: '27 PT', cat: 'praxis', mod: '5.13', title: 'Störungen am Streckenblock (PT 27)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-04-21', code: '28 PT', cat: 'praxis', mod: '5.14', title: 'Störungen an PZB-Streckeneinrichtungen und Wiederholung bisheriger Inhalte (PT 28)', trainer: 'Gr 1A: Lukas Rubey | Gr 2A: Friederike Adams', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '2 Gruppen mit je 6 Teilnehmern.' },
+      { date: '2027-04-22', code: '29 PT', cat: 'praxis', mod: '5.16', title: 'Intensivtraining zu allen Themen in Modul 5, Auswertung LEK 5 (Gr 1C & 2C)', trainer: 'Gr 1C: Lukas Rubey | Gr 2C: Andrea Blum | Gr 3–6C: Arbeitsplatz', location: 'Gr 1C: Raum 2 E 23.1 | Gr 2C: ESTW-Raum 4-C-034 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-04-23', code: '29 PT', cat: 'praxis', mod: '5.16', title: 'Intensivtraining zu allen Themen in Modul 5, Auswertung LEK 5 (Gr 3C & 4C)', trainer: 'Gr 3C: Lukas Rubey | Gr 4C: Andrea Blum | Gr 1,2,5,6C: Arbeitsplatz', location: 'Gr 3C: Raum 2 E 23.1 | Gr 4C: ESTW-Raum 4-C-034 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-04-26', code: '29 PT', cat: 'praxis', mod: '5.16', title: 'Intensivtraining zu allen Themen in Modul 5, Auswertung LEK 5 (Gr 5C & 6C)', trainer: 'Gr 5C: Süleyman Birinci | Gr 6C: Katarina Al Gejer | Gr 1–4C: Arbeitsplatz', location: 'Gr 5C: Karlsruhe Raum 0232 | Gr 6C: Stuttgart Steiermärker Str. 3-5, ESTW-Raum 2. OG', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-04-27', code: '30 PT', cat: 'praxis', mod: '5.16', title: 'Gruppentraining zu allen Themen in Modul 5 (PT 30)', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Katarina Al Gejer', location: 'Gr 1A: Karlsruhe Raum 0232 | Gr 2A: Stuttgart Steiermärker Str. 3-5, ESTW-Raum 2. OG', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-04-28', code: '31 PT', cat: 'praxis', mod: '5.16', title: 'Intensivtraining Modul 5 & Auswertung LEK 5 (Gr 1C & 6C)', trainer: 'Gr 1C: Süleyman Birinci | Gr 6C: Katarina Al Gejer | Gr 2–5C: Arbeitsplatz', location: 'Gr 1C: Karlsruhe Raum 0232 | Gr 6C: Stuttgart ESTW-Raum 2. OG | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-04-29', code: '31 PT', cat: 'praxis', mod: '5.16', title: 'Intensivtraining Modul 5 & Auswertung LEK 5 (Gr 2C)', trainer: 'Gr 2C: Süleyman Birinci | Gr 1,3,4,5,6C: Arbeitsplatz', location: 'Gr 2C: Karlsruhe Raum 0232, Hinterm Hbf 5 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-04-30', code: '31 PT', cat: 'praxis', mod: '5.16', title: 'Intensivtraining Modul 5 & Auswertung LEK 5 (Gr 3C)', trainer: 'Gr 3C: Andrea Blum | Gr 1,2,4,5,6C: Arbeitsplatz', location: 'Gr 3C: Karlsruhe Raum 0232, Hinterm Hbf 5 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+
+      // --- MAI 2027 ---
+      { date: '2027-05-03', code: '31 PT / Stw', cat: 'praxis', mod: '5.16', title: 'Intensivtraining Modul 5 (Gr 4C & 5C) / Arbeitsplatztag (Gr 1,2,3,6C)', trainer: 'Gr 4C: Süleyman Birinci | Gr 5C: Lukas Rubey | Rest: Arbeitsplatz', location: 'Gr 4C: Karlsruhe Raum 0232 | Gr 5C: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-05-04', code: '32 PT', cat: 'praxis', mod: '5.16', title: 'Gr 1A: Gruppentraining zu allen Themen in Modul 5 (PT 32) | Gr 2A: Arbeitsplatz', trainer: 'Gr 1A: Süleyman Birinci | Gr 2A: Arbeitsplatz', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: Arbeitsplatz', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-05-05', code: '32 PT', cat: 'praxis', mod: '5.16', title: 'Gr 2A: Gruppentraining zu allen Themen in Modul 5 (PT 32) | Gr 1A: Arbeitsplatz', trainer: 'Gr 2A: Lukas Rubey | Gr 1A: Arbeitsplatz', location: 'Gr 2A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 1A: Arbeitsplatz', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-05-06', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Christi Himmelfahrt (Feiertag)', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-05-07', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 13', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-05-10', code: 'Urlaub', cat: 'frei', mod: '-', title: 'Abbau Urlaub Tag 14', trainer: '-', location: 'Frei / Urlaub', groups: ['ALL'], hint: '' },
+      { date: '2027-05-11', code: 'T50', cat: 'theorie', mod: '4-5', title: 'Optional: Zusatz Wiederholung Modul 4–5', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: '' },
+      { date: '2027-05-12', code: 'T51', cat: 'theorie', mod: '6.1-6.2', title: 'Auswertung LEK 6 Fallbearbeitung 1, Verhalten und Maßnahmen bei Gefahr', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: 'Modul 6: Maßnahmen bei Gefahr.' },
+      { date: '2027-05-13', code: 'T52', cat: 'theorie', mod: '7.1-7.3', title: 'Grundlagen Rangieren, Besonderheiten für Rangierstraßen, Rangieren auf Hauptgleisen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: 'Start Modul 7.' },
+      { date: '2027-05-14', code: 'T53', cat: 'theorie', mod: '7.4-7.6', title: 'Besondere Maßnahmen beim Rangieren & Störungen, örtliche Rangierbereiche, Übergang Zug <-> Rangierfahrt', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Schwarzwaldstr. 86, 4. OG, Raum 4-C-009', groups: ['ALL'], hint: '' },
+      { date: '2027-05-17', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Pfingstmontag (Feiertag)', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-05-18', code: 'Stw', cat: 'stw', mod: '7', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-05-19', code: '33 PT', cat: 'praxis', mod: '7.7', title: 'Rangieren Besonderheiten (PT 33)', trainer: 'Gr 1A: Andrea Blum | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-05-20', code: '34 PT', cat: 'praxis', mod: '7.7', title: 'Rangieren Besonderheiten (PT 34)', trainer: 'Gr 1A: Andrea Blum | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-05-21', code: 'T54', cat: 'theorie', mod: '8.1', title: 'Meldeanlagen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 8.' },
+      { date: '2027-05-24', code: 'Stw', cat: 'stw', mod: '8', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-05-25', code: 'Stw', cat: 'stw', mod: '8', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-05-26', code: 'Stw', cat: 'stw', mod: '8', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-05-27', code: 'Feiertag', cat: 'frei', mod: '-', title: 'Fronleichnam (Feiertag BW)', trainer: '-', location: 'Frei', groups: ['ALL'], hint: '' },
+      { date: '2027-05-28', code: 'WBT', cat: 'theorie', mod: '8.2', title: 'Funktionen des Melde- und Anlagensystems DBMAS online', trainer: 'Webbasiertes Training (WBT)', location: 'Online / DB Lernwelt', groups: ['ALL'], hint: 'Webbasiertes Training online.' },
+      { date: '2027-05-31', code: 'T55', cat: 'theorie', mod: '8.3', title: 'Verhalten und Maßnahmen bei Mängeln und Unregelmäßigkeiten an Infrastrukturanlagen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+
+      // --- JUNI 2027 ---
+      { date: '2027-06-01', code: 'T56', cat: 'theorie', mod: '9.1', title: 'Maßnahmen bei Mängeln und Unregelmäßigkeiten an Zügen und Fahrzeugen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 9.' },
+      { date: '2027-06-02', code: '35 PT', cat: 'praxis', mod: '9.2', title: 'Mängel und Unregelmäßigkeiten an Zügen und Fahrzeugen (PT 35)', trainer: 'Gr 1A: Max Zeibig | Gr 2A: Lukas Rubey', location: 'Gr 1A: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 2A: Raum 0232, Hinterm Hbf 5', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-06-03', code: 'Stw', cat: 'stw', mod: '9', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-06-04', code: 'Stw', cat: 'stw', mod: '9', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-06-07', code: 'T57', cat: 'theorie', mod: '6-9', title: 'Optional: Zusatz Wiederholung Modul 6–9', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-06-08', code: 'T58', cat: 'pruefung', mod: '10.1-10.2', title: 'LEK 7, Maßnahmen bei Durchführung der Zugfahrt bei Besonderheiten & Unregelmäßigkeiten', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 7 Prüfung & Start Modul 10.' },
+      { date: '2027-06-09', code: 'Stw', cat: 'stw', mod: '10', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-06-10', code: 'Stw', cat: 'stw', mod: '10', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-06-11', code: 'Stw', cat: 'stw', mod: '10', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-06-14', code: 'Stw', cat: 'stw', mod: '10', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-06-15', code: 'T59', cat: 'theorie', mod: '10.2', title: 'Maßnahmen bei der Durchführung der Zugfahrt bei Besonderheiten und Unregelmäßigkeiten', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-06-16', code: 'T60', cat: 'theorie', mod: '10.2-10.3', title: 'Auswertung LEK 7, Abweichen von der Fahrordnung im Bahnhof', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-06-17', code: 'T61', cat: 'theorie', mod: '11.1-11.3', title: 'Bestimmungen für das Abweichen von der Fahrordnung auf der freien Strecke, Fahren auf dem Gegengleis', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 11.' },
+      { date: '2027-06-18', code: 'T62', cat: 'theorie', mod: '11.3', title: 'Fahren auf dem Gegengleis', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-06-21', code: 'T63', cat: 'theorie', mod: '11.3', title: 'Fahren auf dem Gegengleis (Vertiefung)', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-06-22', code: 'T64', cat: 'theorie', mod: '12.1-12.2', title: 'Sperren von Gleisen, Fahrten im gesperrten Gleis', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 12.' },
+      { date: '2027-06-23', code: 'T65', cat: 'theorie', mod: '12.2-12.3', title: 'Fahrten im gesperrten Gleis, Zug hält aus unvorhergesehenem Anlass', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-06-24', code: 'T66', cat: 'pruefung', mod: '12.3+12.4', title: 'Zug hält aus unvorhergesehenem Anlass & LEK 8', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 8 Prüfung!' },
+      { date: '2027-06-25', code: '36 PT', cat: 'praxis', mod: '11.4', title: 'Fahren auf dem Gegengleis (PT 36)', trainer: 'Gr 1A: Andrea Blum | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-06-28', code: '37 PT', cat: 'praxis', mod: '12.5', title: 'Sperrfahrten (PT 37)', trainer: 'Gr 1A: Katarina Al Gejer | Gr 2A: Friederike Adams', location: 'Gr 1A: Stuttgart Steiermärker Str. 3-5, ESTW-Raum | Gr 2A: Karlsruhe Raum 2 E 23.1', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-06-29', code: '38 PT', cat: 'praxis', mod: '12.6', title: 'Zurücksetzen von Zügen / Zugtrennung (PT 38 – Gr 1C, 4C, 6C)', trainer: 'Gr 1C: Timo Weimar | Gr 4C: Lukas Rubey | Gr 6C: Katarina Al Gejer | Gr 2,3,5C: Stw', location: 'Gr 1C: Raum 0232 | Gr 4C: Raum 2 E 23.1 | Gr 6C: Stuttgart ESTW-Raum | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-06-30', code: '38 PT', cat: 'praxis', mod: '12.6', title: 'Zurücksetzen von Zügen / Zugtrennung (PT 38 – Gr 2C, 3C, 5C)', trainer: 'Gr 2C: Timo Weimar | Gr 3C: Lukas Rubey | Gr 5C: Süleyman Birinci | Gr 1,4,6C: Stw', location: 'Gr 2C: Raum 0232 | Gr 3C: Raum 2 E 23.1 | Gr 5C: ESTW-Raum 4. OG 4-C-034 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+
+      // --- JULI 2027 ---
+      { date: '2027-07-01', code: 'Stw', cat: 'stw', mod: '12', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-07-02', code: 'T67', cat: 'theorie', mod: '13.1-13.2', title: 'Sperrfahrten mit Kleinwagen (Kl), Auswertung LEK 8 Fallbearbeitung 2', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 13.' },
+      { date: '2027-07-05', code: '39 PT', cat: 'praxis', mod: '13.3', title: 'Sperrfahrten mit Kleinwagen (Kl) (PT 39)', trainer: 'Gr 1A: Timo Weimar | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-07-06', code: '40 PT', cat: 'praxis', mod: '13.4', title: 'Maßnahmen bei gefahrdrohenden Umständen (PT 40)', trainer: 'Gr 1A: Timo Weimar | Gr 2A: Friederike Adams', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-07-07', code: 'Stw', cat: 'stw', mod: '13', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-07-08', code: 'Stw', cat: 'stw', mod: '13', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-07-09', code: 'Stw', cat: 'stw', mod: '13', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-07-12', code: 'T68', cat: 'theorie', mod: '10-13', title: 'Optional: Zusatz Wiederholung Modul 10–13', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-07-13', code: 'T69', cat: 'pruefung', mod: '14.1-14.5', title: 'LEK 9, Systemverständnis Fahren und Bauen, Betra, Baugleis bei Bauarbeiten', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 9 Prüfung & Start Modul 14.' },
+      { date: '2027-07-14', code: 'T70', cat: 'theorie', mod: '14.6-14.7', title: 'Einsatz von Posten und Helfern bei Bauarbeiten, Besondere Regelungen bei LST-Arbeiten', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-07-15', code: '41 PT', cat: 'praxis', mod: '14.8', title: 'Auswertung LEK 9, Regelungen bei (Bau-)Arbeiten gemäß Betra / Betrieblicher Anordnung (PT 41)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Andrea Blum', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-07-16', code: '42 PT', cat: 'praxis', mod: '14.8', title: 'Regelungen bei (Bau-)Arbeiten gemäß Betra / Betrieblicher Anordnung (PT 42)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Andrea Blum', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-07-19', code: '43 PT', cat: 'praxis', mod: '14.9', title: 'Lernschleife Modul 4 und Modul 10–13 (Gr 1D & 2D | Gr 3D & 4D Stw)', trainer: 'Gr 1D: Friederike Adams | Gr 2D: Max Zeibig | Gr 3,4D: Arbeitsplatz', location: 'Gr 1D: Raum 0232 | Gr 2D: ESTW-Raum 4. OG, 4-C-034 | Gr 3,4D: Arbeitsplatz', groups: ['1D', '2D', '3D', '4D'], hint: '' },
+      { date: '2027-07-20', code: '43 PT', cat: 'praxis', mod: '14.9', title: 'Lernschleife Modul 4 und Modul 10–13 (Gr 3D & 4D | Gr 1D & 2D Stw)', trainer: 'Gr 3D: Friederike Adams | Gr 4D: Max Zeibig | Gr 1,2D: Arbeitsplatz', location: 'Gr 3D: Raum 0232 | Gr 4D: Raum 2 E 23.1, Schwarzwaldstr. 82 | Gr 1,2D: Arbeitsplatz', groups: ['1D', '2D', '3D', '4D'], hint: '' },
+      { date: '2027-07-21', code: '44 PT', cat: 'praxis', mod: '14.9', title: 'Lernschleife Modul 4 und Modul 10–13 (Gr 1D & 2D | Gr 3D & 4D Stw)', trainer: 'Gr 1D: Friederike Adams | Gr 2D: Max Zeibig | Gr 3,4D: Arbeitsplatz', location: 'Gr 1D: Raum 0232 | Gr 2D: ESTW-Raum 4. OG, 4-C-034 | Gr 3,4D: Arbeitsplatz', groups: ['1D', '2D', '3D', '4D'], hint: '' },
+      { date: '2027-07-22', code: '44 PT', cat: 'praxis', mod: '14.9', title: 'Lernschleife Modul 4 und Modul 10–13 (Gr 3D & 4D | Gr 1D & 2D Stw)', trainer: 'Gr 3D: Friederike Adams | Gr 4D: Max Zeibig | Gr 1,2D: Arbeitsplatz', location: 'Gr 3D: Raum 0232 | Gr 4D: ESTW-Raum 4. OG, 4-C-034 | Gr 1,2D: Arbeitsplatz', groups: ['1D', '2D', '3D', '4D'], hint: '' },
+      { date: '2027-07-23', code: 'T71', cat: 'theorie', mod: '15.1-15.2', title: 'Wechselwirkung Infrastruktur/Fahrzeuge, Lademaßüberschreitungen', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 15.' },
+      { date: '2027-07-26', code: '45 PT', cat: 'praxis', mod: '15.3', title: 'Regelungen für außergewöhnliche Züge in Kombination Dauerbeförderungsanordnungen / Fplo (PT 45)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-07-27', code: 'T72', cat: 'theorie', mod: '15.4-15.5', title: 'Geschobene Züge und Nachschieben von Zügen, Schneeräumfahrzeuge und Maßnahmen Winter', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-07-28', code: 'T73', cat: 'theorie', mod: '15.6-15.7', title: 'Hilfszüge auf Strecken mit unterbrochener Arbeitszeit, Mehrkrafttriebfahrzeuge, Lernschleife Mod. 13/14', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-07-29', code: 'T74', cat: 'theorie', mod: '16.1-16.3', title: 'Energieversorgung, Rechneraufbau, Fehler / Störungen am Bedienplatz in der Rechnerebene BZ/UZ', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Start Modul 16.' },
+      { date: '2027-07-30', code: '46 PT', cat: 'praxis', mod: '15.8', title: 'Geschobene Züge / Nachschieben von Zügen und Hilfszug auf Strecken mit Arbeitsruhe (PT 46)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+
+      // --- AUGUST 2027 ---
+      { date: '2027-08-02', code: 'T75', cat: 'theorie', mod: '16.3-16.4', title: 'Fehler/Störungen am Bedienplatz in der Rechnerebene BZ/UZ, BZ-Bedienung und Rückfallebene', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-08-03', code: 'T76', cat: 'theorie', mod: '17.1 & 18.1', title: 'Beförderung gefährlicher Güter (17.1) & Notfallmanagement (18.1)', trainer: 'Süleyman Birinci + Austausch M. Wolf', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Module 17 & 18.' },
+      { date: '2027-08-04', code: 'T77', cat: 'theorie', mod: '18.2', title: 'Meldewege (Notfallmanagement)', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-08-05', code: '47 PT', cat: 'praxis', mod: '16.5', title: 'Maßnahmen bei Stellwerks-/Verbindungsausfall BZ/UZ, Ausfall Rechnerkomponenten in der UZ (PT 47)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Andrea Blum', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-08-06', code: 'Stw', cat: 'stw', mod: '16', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-08-09', code: '48 PT / LEK 10', cat: 'pruefung', mod: '18.3-18.4', title: 'LEK 10, Fallbeispiele mit Bezug zu gefährlichen Ereignissen', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'LEK 10 Prüfung!' },
+      { date: '2027-08-10', code: 'T78', cat: 'theorie', mod: '19.1', title: 'Sicherheitsbewusstsein im Bahnbetrieb, MOF (Menschliche und organisatorische Faktoren)', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Modul 19.' },
+      { date: '2027-08-11', code: 'T79', cat: 'theorie', mod: '20.1+20.2', title: 'Fdl ESTW (Modul 20)', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Modul 20.' },
+      { date: '2027-08-12', code: 'Stw', cat: 'stw', mod: '20', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-08-13', code: 'Seminar', cat: 'theorie', mod: 'Dig. Befehl', title: 'Seminar Digitaler Befehl (vormittags Beginn 9:15 Uhr)', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: 'Beginn 9:15 Uhr • Laptop und Kopfhörer erforderlich!' },
+      { date: '2027-08-16', code: '49 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 49)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Lukas Rubey', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: 'Start Modul 21: Prüfungsvorbereitung.' },
+      { date: '2027-08-17', code: '50 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 50)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Lukas Rubey', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-08-18', code: '51 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 51)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Lukas Rubey', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-08-19', code: '52 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 52)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Lukas Rubey', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-08-20', code: '53 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 53)', trainer: 'Gr 1A: Friederike Adams | Gr 2A: Lukas Rubey', location: 'Gr 1A: Karlsruhe Raum 0232, Hinterm Hbf 5 | Gr 2A: ESTW-Raum 4. OG, 4-C-034', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-08-23', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-08-24', code: '54 PT', cat: 'praxis', mod: '21.2', title: 'Prüfungsvorbereitung Praxis intensiv (Gr 1C & 2C | Gr 3–6C Arbeitsplatz)', trainer: 'Gr 1C: Timo Weimar | Gr 2C: Max Zeibig | Gr 3–6C: Arbeitsplatz', location: 'Gr 1C: Raum 0232 | Gr 2C: ESTW-Raum 4. OG, 4-C-034 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-08-25', code: '54 PT', cat: 'praxis', mod: '21.2', title: 'Prüfungsvorbereitung Praxis intensiv (Gr 3C, 4C, 5C | Gr 6C Arbeitsplatz)', trainer: 'Gr 3C: Timo Weimar | Gr 4C: Lukas Rubey | Gr 5C: Friederike Adams', location: 'Gr 3C: Raum 0232 | Gr 4C: ESTW-Raum 4-C-034 | Gr 5C: Raum 2 E 23.1', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-08-26', code: '54 PT / Stw', cat: 'praxis', mod: '21.2', title: 'Prüfungsvorbereitung Praxis intensiv (Gr 6C) / Zusatzarbeitsplatztag (Gr 1–5C)', trainer: 'Gr 6C: Lukas Rubey | Gr 1–5C: Arbeitsplatz', location: 'Gr 6C: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86 | Rest: Arbeitsplatz', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-08-27', code: 'T80', cat: 'theorie', mod: '14-21', title: 'Optional: Zusatz Wiederholung Modul 14–21', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-08-30', code: '1 PV', cat: 'pruefung', mod: '20', title: 'Prüfungsvorbereitung schriftlicher Prüfungsteil (Tag 1)', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-08-31', code: '2 PV', cat: 'pruefung', mod: '20', title: 'Prüfungsvorbereitung schriftlicher Prüfungsteil (Tag 2)', trainer: 'Michael Jost', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+
+      // --- SEPTEMBER 2027 ---
+      { date: '2027-09-01', code: '3 PV', cat: 'pruefung', mod: '20', title: 'Prüfungsvorbereitung schriftlicher Prüfungsteil – Zusatztag Region Südwest', trainer: 'Michael Jost + Austausch M. Wolf', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-09-02', code: 'HO', cat: 'frei', mod: '20', title: 'Selbststudientag zur Vorbereitung auf die Abschlussprüfung schriftlicher Teil im HO', trainer: 'Selbststudium', location: 'HO-Platz frei wählbar', groups: ['ALL'], hint: 'Letzter Lerntag vor der schriftlichen Abschlussprüfung.' },
+      { date: '2027-09-03', code: 'PR1', cat: 'pruefung', mod: '20.3', title: 'ABSCHLUSSPRÜFUNG SCHRIFTLICHER TEIL', trainer: 'Michael Jost / Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '120 Minuten – alle Gruppenteilnehmer schreiben gleichzeitig!' },
+      { date: '2027-09-06', code: '55 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 55)', trainer: 'Gr 1A: Timo Weimar | Gr 2A: Katarina Al Gejer', location: 'Gr 1A: Karlsruhe Raum 0232 | Gr 2A: Stuttgart Steiermärker Str. 3-5, 2. OG ESTW-Raum', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-09-07', code: '56 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 56)', trainer: 'Gr 1A: Timo Weimar | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-09-08', code: '57 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 57)', trainer: 'Gr 1A: Timo Weimar | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-09-09', code: '58 PT', cat: 'praxis', mod: '21.1', title: 'Vertiefung Praxis / Prüfungsvorbereitung (PT 58)', trainer: 'Gr 1A: Andrea Blum | Gr 2A: Max Zeibig', location: 'Gr 1A: Karlsruhe Raum 0232 | Gr 2A: ESTW-Raum 4. OG, 4-C-034, Schwarzwaldstr. 86', groups: ['1A', '2A'], hint: '' },
+      { date: '2027-09-10', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-13', code: '59 PT', cat: 'praxis', mod: '21.2', title: 'Prüfungsvorbereitung Praxis intensiv (Gr 1C, 2C, 3C | Gr 4–6C Arbeitsplatz)', trainer: 'Gr 1C: Timo Weimar | Gr 2C: Max Zeibig | Gr 3C: Süleyman Birinci', location: 'Gr 1C: Raum 0232 | Gr 2C: ESTW-Raum 4-C-034 | Gr 3C: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-09-14', code: '59 PT', cat: 'praxis', mod: '21.2', title: 'Prüfungsvorbereitung Praxis intensiv (Gr 4C, 5C, 6C | Gr 1–3C Arbeitsplatz)', trainer: 'Gr 4C: Timo Weimar | Gr 5C: Max Zeibig | Gr 6C: Süleyman Birinci', location: 'Gr 4C: Raum 0232 | Gr 5C: ESTW-Raum 4-C-034 | Gr 6C: Raum 2 E 23.1, Schwarzwaldstr. 82', groups: ['1C', '2C', '3C', '4C', '5C', '6C'], hint: '' },
+      { date: '2027-09-15', code: 'T81', cat: 'theorie', mod: '20', title: 'Abschluss + Auswertung schriftliche Prüfung', trainer: 'Süleyman Birinci', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0231', groups: ['ALL'], hint: '' },
+      { date: '2027-09-16', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-17', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-20', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-21', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-22', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-23', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-24', code: 'AP Kombi', cat: 'theorie', mod: 'HOA/FBOA & Fplo', title: 'Kombischulung: AP HOA/FBOA & Fplo-Datenbankschulung (Beginn 9:15 Uhr)', trainer: 'Ulrich Dorn', location: 'Stuttgart-Feuerbach, Steiermärker Str. 3-5, 70469 Stuttgart, Theorieraum 2 (Dreieck)', groups: ['ALL'], hint: 'Beginn 9:15 Uhr in Stuttgart-Feuerbach!' },
+      { date: '2027-09-27', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-09-28', code: 'HO', cat: 'frei', mod: '21', title: 'Selbststudientag zur Vorbereitung auf die Abschlussprüfung 2. Teil im HO', trainer: 'Selbststudium', location: 'HO-Platz frei wählbar', groups: ['ALL'], hint: 'Vorbereitung Simulationsprüfung.' },
+      { date: '2027-09-29', code: 'PR1', cat: 'pruefung', mod: '21.3', title: 'ABSCHLUSSPRÜFUNG AN DER SIMULATIONSANLAGE – Einzelprüfung Tag 1', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: 'Praktische Abschlussprüfung Teil 2 (Tag 1).' },
+      { date: '2027-09-30', code: 'PR2', cat: 'pruefung', mod: '21.3', title: 'ABSCHLUSSPRÜFUNG AN DER SIMULATIONSANLAGE – Einzelprüfung Tag 2', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: 'Praktische Abschlussprüfung Teil 2 (Tag 2).' },
+
+      // --- OKTOBER 2027 ---
+      { date: '2027-10-01', code: 'Stw', cat: 'stw', mod: '21', title: 'Zusatzarbeitsplatztag', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: '' },
+      { date: '2027-10-04', code: 'PR3', cat: 'pruefung', mod: '21.3', title: 'ABSCHLUSSPRÜFUNG AN DER SIMULATIONSANLAGE – Einzelprüfung Tag 3', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: 'Praktische Abschlussprüfung Teil 2 (Tag 3).' },
+      { date: '2027-10-05', code: 'PR4', cat: 'pruefung', mod: '21.3', title: 'ABSCHLUSSPRÜFUNG AN DER SIMULATIONSANLAGE – Einzelprüfung Tag 4', trainer: 'Prüfungskommission', location: 'Karlsruhe, Hinterm Hauptbahnhof 5, Raum 3. OG 0232', groups: ['ALL'], hint: 'Praktische Abschlussprüfung Teil 2 (Tag 4).' },
+      { date: '2027-10-06', code: 'WBT', cat: 'theorie', mod: 'DB MAS', title: 'Online-Zusatz-Schulung WBT DB MAS (online in der DB Lernwelt)', trainer: 'Selbstständig in DB Lernwelt', location: 'Ort frei wählbar (Link per Mail)', groups: ['ALL'], hint: 'Bei Bedarf eines Schulungsraums bitte an Qualifizierung.Suedwest.FAFdl@deutschebahn.com wenden.' },
+      { date: '2027-10-07', code: 'Stw / WBT', cat: 'stw', mod: 'EDIS', title: 'EDIS für Fahrdienstleiter:innen in der BZ (Lernwelt-Schulung auf dem Stellwerk)', trainer: 'Selbstständig auf dem Stellwerk', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: 'Bitte Laptop mit auf das Stellwerk bringen! Kursdauer: 120 Minuten in der Lernwelt.' },
+      { date: '2027-10-08', code: 'Stw', cat: 'stw', mod: 'Abschluss', title: 'Zusatzarbeitsplatztag (Letzter Tag des Ablaufplans)', trainer: 'Praxisanleiter', location: 'Arbeitsplatz / Stellwerk', groups: ['ALL'], hint: 'Abschluss der Funktionsausbildung!' }
+    ];
+
+    /*************************************************************************
+     * 3. KATEGORIE-STYLES & HILFSFUNKTIONEN
+     *************************************************************************/
+    const CAT_META = {
+      theorie: {
+        label: 'Theorie',
+        badgeBg: 'bg-blue-100 text-blue-800 border-blue-200',
+        cardBorder: 'border-l-4 border-l-blue-600',
+        dot: 'bg-blue-600',
+        headerBg: 'bg-blue-700'
+      },
+      praxis: {
+        label: 'Praxistraining',
+        badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        cardBorder: 'border-l-4 border-l-emerald-600',
+        dot: 'bg-emerald-600',
+        headerBg: 'bg-emerald-700'
+      },
+      stw: {
+        label: 'Stellwerk / Stw',
+        badgeBg: 'bg-amber-100 text-amber-900 border-amber-200',
+        cardBorder: 'border-l-4 border-l-amber-500',
+        dot: 'bg-amber-500',
+        headerBg: 'bg-amber-600'
+      },
+      pruefung: {
+        label: 'Prüfung / LEK',
+        badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
+        cardBorder: 'border-l-4 border-l-db-red',
+        dot: 'bg-db-red',
+        headerBg: 'bg-db-red'
+      },
+      frei: {
+        label: 'Urlaub / Frei',
+        badgeBg: 'bg-slate-100 text-slate-700 border-slate-200',
+        cardBorder: 'border-l-4 border-l-slate-400',
+        dot: 'bg-slate-400',
+        headerBg: 'bg-slate-600'
+      }
+    };
+
+    const WEEKDAYS_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    const WEEKDAYS_FULL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+    const MONTHS_FULL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISODate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatGermanDate(dateObj, withWeekday = false) {
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const y = dateObj.getFullYear();
+      return withWeekday ? `${WEEKDAYS_FULL[dateObj.getDay()]}, ${d}.${m}.${y}` : `${d}.${m}.${y}`;
+    }
+
+    function getMondayOfWeek(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay();
+      const diff = (day === 0 ? -6 : 1 - day);
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function getISOWeekNumber(dateObj) {
+      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    // Check if an event matches the selected user group
+    function matchesGroup(ev, selectedGroup) {
+      if (selectedGroup === 'ALL') return true;
+      if (ev.groups.includes('ALL')) return true;
+      if (ev.groups.includes(selectedGroup)) return true;
+
+      // Smart mapping: 1A often maps to 1C/1D in sub-group days
+      if (selectedGroup === '1A' && (ev.groups.includes('1C') || ev.groups.includes('1D'))) return true;
+      if (selectedGroup === '2A' && (ev.groups.includes('2C') || ev.groups.includes('2D'))) return true;
+
+      return false;
+    }
+
+    /*************************************************************************
+     * 4. APP STATE & LOCAL STORAGE
+     *************************************************************************/
+    const START_DATE = new Date(2026, 8, 1);   // 01.09.2026
+    const END_DATE = new Date(2027, 9, 10);    // 10.10.2027
+    const REAL_TODAY = new Date();
+    const REAL_TODAY_ISO = toISODate(REAL_TODAY);
+
+    // Determine smart initial week: if today is within range, use today's week; otherwise Ausbildungsstart
+    function getInitialWeekMonday() {
+      if (REAL_TODAY >= START_DATE && REAL_TODAY <= END_DATE) {
+        return getMondayOfWeek(REAL_TODAY);
+      }
+      return getMondayOfWeek(START_DATE);
+    }
+
+    let state = {
+      selectedGroup: localStorage.getItem('estw_group') || 'ALL',
+      selectedCategory: 'ALL',
+      searchQuery: '',
+      currentView: 'widget', // 'widget' | 'month' | 'agenda'
+      weekMonday: getInitialWeekMonday(),
+      monthYear: {
+        year: (REAL_TODAY >= START_DATE && REAL_TODAY <= END_DATE) ? REAL_TODAY.getFullYear() : 2026,
+        month: (REAL_TODAY >= START_DATE && REAL_TODAY <= END_DATE) ? REAL_TODAY.getMonth() : 8
+      },
+      notes: JSON.parse(localStorage.getItem('estw_notes') || '{}'),
+      activeModalEvent: null
+    };
+
+    /*************************************************************************
+     * 5. FILTERING ENGINE
+     *************************************************************************/
+    function getFilteredEvents() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return EVENTS.filter(ev => {
+        // Category filter
+        if (state.selectedCategory !== 'ALL' && ev.cat !== state.selectedCategory) {
+          return false;
+        }
+        // Group filter (if user selected a specific group, keep ALL events + matching group events)
+        if (!matchesGroup(ev, state.selectedGroup)) {
+          return false;
+        }
+        // Search query
+        if (q) {
+          const note = (state.notes[ev.date] || '').toLowerCase();
+          const haystack = `${ev.title} ${ev.code} ${ev.mod} ${ev.trainer} ${ev.location} ${ev.hint} ${ev.groups.join(' ')} ${note}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    /*************************************************************************
+     * 6. RENDERING: WOCHEN-WIDGET (MO–SO) + WOCHEN-DETAILKARTEN
+     *************************************************************************/
+    function renderWeekWidget() {
+      const monday = state.weekMonday;
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+
+      const kw = getISOWeekNumber(monday);
+      document.getElementById('widgetWeekTitle').textContent = `Wochen-Widget • KW ${kw} (${monday.getFullYear()})`;
+      document.getElementById('widgetDateRange').textContent = `${formatGermanDate(monday, true)} – ${formatGermanDate(sunday, true)}`;
+
+      // Status Badge
+      const badge = document.getElementById('widgetStatusBadge');
+      const currentMonISO = toISODate(getMondayOfWeek(REAL_TODAY));
+      const shownMonISO = toISODate(monday);
+
+      if (shownMonISO === currentMonISO) {
+        badge.textContent = 'Aktuelle Woche';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else if (shownMonISO === toISODate(getMondayOfWeek(START_DATE))) {
+        badge.textContent = 'Ausbildungsstart';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30';
+      } else {
+        badge.textContent = 'Wochenansicht';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-gray-200 border border-white/20';
+      }
+
+      const filteredEvents = getFilteredEvents();
+      const weekGrid = document.getElementById('weekDaysGrid');
+      const detailCards = document.getElementById('widgetDetailCards');
+      weekGrid.innerHTML = '';
+      detailCards.innerHTML = '';
+
+      let weekEventCount = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const dayDate = new Date(monday);
+        dayDate.setDate(monday.getDate() + i);
+        const iso = toISODate(dayDate);
+        const isToday = iso === REAL_TODAY_ISO;
+        const isWeekend = i >= 5;
+
+        const dayEvents = filteredEvents.filter(e => e.date === iso);
+        weekEventCount += dayEvents.length;
+
+        // Widget Column Cell
+        const col = document.createElement('div');
+        col.className = `p-3 flex flex-col justify-between min-h-[120px] transition ${
+          isToday ? 'bg-red-50/50 ring-2 ring-inset ring-db-red/40' : isWeekend ? 'bg-gray-50/70' : 'bg-white'
+        }`;
+
+        const dayHeader = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-extrabold uppercase ${isToday ? 'text-db-red' : isWeekend ? 'text-gray-400' : 'text-gray-500'}">
+                ${WEEKDAYS_SHORT[dayDate.getDay()]}
+              </span>
+              <span class="text-sm font-bold ${isToday ? 'bg-db-red text-white px-2 py-0.5 rounded-full text-xs' : 'text-db-anthracite'}">
+                ${String(dayDate.getDate()).padStart(2, '0')}.${String(dayDate.getMonth() + 1).padStart(2, '0')}.
+              </span>
+            </div>
+            ${isToday ? '<span class="text-[10px] font-bold uppercase text-db-red">Heute</span>' : ''}
+          </div>
+        `;
+
+        let eventsHtml = '';
+        if (dayEvents.length === 0) {
+          eventsHtml = `
+            <div class="flex-1 flex items-center justify-center text-center py-3">
+              <span class="text-[11px] text-gray-400 italic">${isWeekend ? 'Wochenende' : 'Kein Eintrag'}</span>
+            </div>
+          `;
+        } else {
+          eventsHtml = `<div class="space-y-1.5 flex-1">`;
+          dayEvents.forEach(ev => {
+            const meta = CAT_META[ev.cat] || CAT_META.theorie;
+            const hasNote = Boolean(state.notes[ev.date]);
+            eventsHtml += `
+              <button data-iso="${ev.date}" data-code="${ev.code}"
+                class="event-trigger w-full text-left p-2 rounded-xl border border-gray-200/90 hover:border-gray-300 bg-white shadow-2xs hover:shadow transition group ${meta.cardBorder}">
+                <div class="flex items-center justify-between gap-1 mb-0.5">
+                  <span class="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded ${meta.badgeBg}">
+                    ${ev.code}
+                  </span>
+                  ${hasNote ? '<span title="Notiz vorhanden" class="text-[10px]">📝</span>' : ''}
+                </div>
+                <div class="text-xs font-semibold text-db-anthracite line-clamp-2 group-hover:text-db-red transition leading-snug">
+                  ${ev.title}
+                </div>
+                <div class="text-[10px] text-gray-500 truncate mt-1">
+                  ${ev.location}
+                </div>
+              </button>
+            `;
+          });
+          eventsHtml += `</div>`;
+        }
+
+        col.innerHTML = dayHeader + eventsHtml;
+        weekGrid.appendChild(col);
+
+        // Also render detailed cards below for the selected week
+        dayEvents.forEach(ev => {
+          const meta = CAT_META[ev.cat] || CAT_META.theorie;
+          const hasNote = Boolean(state.notes[ev.date]);
+          const card = document.createElement('div');
+          card.className = `bg-white rounded-2xl p-4 shadow-sm border border-gray-200/90 hover:shadow-md transition cursor-pointer flex flex-col justify-between ${meta.cardBorder}`;
+          card.dataset.iso = ev.date;
+          card.dataset.code = ev.code;
+          card.classList.add('event-trigger');
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${meta.badgeBg}">${meta.label}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-gray-100 text-gray-700">${ev.code}</span>
+                  ${ev.mod && ev.mod !== '-' ? `<span class="text-xs font-semibold text-gray-500">Mod. ${ev.mod}</span>` : ''}
+                </div>
+                <span class="text-xs font-bold text-db-anthracite">${formatGermanDate(dayDate, true)}</span>
+              </div>
+
+              <h4 class="text-sm sm:text-base font-bold text-db-anthracite leading-snug mb-2">
+                ${ev.title}
+              </h4>
+
+              <div class="space-y-1 text-xs text-gray-600">
+                ${ev.trainer && ev.trainer !== '-' ? `<div><strong class="text-gray-800">Trainer:</strong> ${ev.trainer}</div>` : ''}
+                <div><strong class="text-gray-800">Ort:</strong> ${ev.location}</div>
+                <div><strong class="text-gray-800">Gruppe:</strong> ${ev.groups.includes('ALL') ? 'Alle Gruppen' : ev.groups.join(', ')}</div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
+              <div class="text-[11px] text-amber-700 font-medium truncate">
+                ${ev.hint ? `⚠️ ${ev.hint}` : (hasNote ? `📝 ${state.notes[ev.date]}` : 'Klicken für Details & .ics Export')}
+              </div>
+              <span class="text-xs font-bold text-db-red shrink-0">Details →</span>
+            </div>
+          `;
+          detailCards.appendChild(card);
+        });
+      }
+
+      document.getElementById('weekGroupNotice').textContent =
+        state.selectedGroup === 'ALL'
+          ? `${weekEventCount} Termine in KW ${kw}`
+          : `Gefiltert für Gruppe ${state.selectedGroup} (${weekEventCount} Termine)`;
+
+      if (weekEventCount === 0) {
+        detailCards.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-gray-200">
+            <p class="text-sm font-bold text-gray-700">Keine Termine in dieser Woche für die aktuellen Filter gefunden.</p>
+            <p class="text-xs text-gray-500 mt-1">Nutze „Vorherige/Nächste Woche“, „Ausbildungsstart“ oder setze den Such-/Kategoriefilter zurück.</p>
+          </div>
+        `;
+      }
+    }
+
+    /*************************************************************************
+     * 7. RENDERING: MONATSKALENDER
+     *************************************************************************/
+    function initMonthSelect() {
+      const sel = document.getElementById('monthQuickSelect');
+      sel.innerHTML = '';
+      // Sept 2026 (2026-8) to Oct 2027 (2027-9)
+      for (let y = 2026; y <= 2027; y++) {
+        const startM = (y === 2026) ? 8 : 0;
+        const endM = (y === 2027) ? 9 : 11;
+        for (let m = startM; m <= endM; m++) {
+          const opt = document.createElement('option');
+          opt.value = `${y}-${m}`;
+          opt.textContent = `${MONTHS_FULL[m]} ${y}`;
+          sel.appendChild(opt);
+        }
+      }
+    }
+
+    function renderMonthCalendar() {
+      const { year, month } = state.monthYear;
+      document.getElementById('monthTitle').textContent = `${MONTHS_FULL[month]} ${year}`;
+      document.getElementById('monthQuickSelect').value = `${year}-${month}`;
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const startWeekday = (firstDay.getDay() + 6) % 7; // Mo = 0 .. So = 6
+      const totalDays = lastDay.getDate();
+
+      const filteredEvents = getFilteredEvents();
+      const grid = document.getElementById('monthGrid');
+      grid.innerHTML = '';
+
+      // Empty leading cells
+      for (let i = 0; i < startWeekday; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'min-h-[85px] sm:min-h-[115px] bg-gray-50/60 p-1.5';
+        grid.appendChild(empty);
+      }
+
+      // Month days
+      for (let d = 1; d <= totalDays; d++) {
+        const curDate = new Date(year, month, d);
+        const iso = toISODate(curDate);
+        const isToday = iso === REAL_TODAY_ISO;
+        const isWeekend = curDate.getDay() === 0 || curDate.getDay() === 6;
+
+        const dayEvents = filteredEvents.filter(e => e.date === iso);
+
+        const cell = document.createElement('div');
+        cell.className = `min-h-[85px] sm:min-h-[120px] p-1.5 sm:p-2 flex flex-col transition ${
+          isToday ? 'bg-red-50/50 ring-2 ring-inset ring-db-red/40' : isWeekend ? 'bg-gray-50/80' : 'bg-white hover:bg-gray-50/50'
+        }`;
+
+        let html = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold ${
+              isToday ? 'bg-db-red text-white w-6 h-6 rounded-full flex items-center justify-center' : isWeekend ? 'text-gray-400' : 'text-gray-700'
+            }">${d}</span>
+            ${dayEvents.length > 0 ? `<span class="w-2 h-2 rounded-full sm:hidden ${CAT_META[dayEvents[0].cat].dot}"></span>` : ''}
+          </div>
+          <div class="space-y-1 flex-1 overflow-hidden">
+        `;
+
+        dayEvents.forEach(ev => {
+          const meta = CAT_META[ev.cat] || CAT_META.theorie;
+          html += `
+            <button data-iso="${ev.date}" data-code="${ev.code}"
+              class="event-trigger w-full text-left px-1.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold border transition hover:opacity-90 truncate block ${meta.badgeBg}">
+              <span class="font-mono font-bold">${ev.code}</span>: ${ev.title}
+            </button>
+          `;
+        });
+
+        html += `</div>`;
+        cell.innerHTML = html;
+        grid.appendChild(cell);
+      }
+
+      // Trailing empty cells
+      const totalCells = startWeekday + totalDays;
+      const remainder = totalCells % 7;
+      if (remainder !== 0) {
+        for (let i = 0; i < (7 - remainder); i++) {
+          const empty = document.createElement('div');
+          empty.className = 'min-h-[85px] sm:min-h-[115px] bg-gray-50/60 p-1.5';
+          grid.appendChild(empty);
+        }
+      }
+    }
+
+    /*************************************************************************
+     * 8. RENDERING: AGENDA / LISTENANSICHT
+     *************************************************************************/
+    function renderAgendaList() {
+      const container = document.getElementById('agendaList');
+      const filteredEvents = getFilteredEvents();
+
+      if (filteredEvents.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-gray-200">
+            <p class="text-sm font-bold text-gray-700">Keine passenden Termine gefunden.</p>
+            <p class="text-xs text-gray-500 mt-1">Bitte Suchbegriff, Gruppe oder Kategorie-Filter anpassen.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by YYYY-MM
+      const grouped = {};
+      filteredEvents.forEach(ev => {
+        const ym = ev.date.slice(0, 7);
+        if (!grouped[ym]) grouped[ym] = [];
+        grouped[ym].push(ev);
+      });
+
+      container.innerHTML = '';
+      Object.keys(grouped).sort().forEach(ym => {
+        const [y, m] = ym.split('-').map(Number);
+        const section = document.createElement('div');
+        section.className = 'bg-white rounded-2xl shadow-sm border border-gray-200/90 overflow-hidden';
+
+        let itemsHtml = `
+          <div class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-db-anthracite">${MONTHS_FULL[m - 1]} ${y}</h3>
+            <span class="text-xs font-semibold text-gray-500">${grouped[ym].length} Termine</span>
+          </div>
+          <div class="divide-y divide-gray-100">
+        `;
+
+        grouped[ym].forEach(ev => {
+          const dObj = parseISODate(ev.date);
+          const meta = CAT_META[ev.cat] || CAT_META.theorie;
+          const isToday = ev.date === REAL_TODAY_ISO;
+          const hasNote = Boolean(state.notes[ev.date]);
+
+          itemsHtml += `
+            <div data-iso="${ev.date}" data-code="${ev.code}"
+              class="event-trigger p-3.5 sm:px-5 hover:bg-gray-50/90 transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${isToday ? 'bg-red-50/40' : ''}">
+              <div class="flex items-start gap-3">
+                <div class="w-14 shrink-0 text-center p-1.5 rounded-xl border ${isToday ? 'bg-db-red text-white border-db-red' : 'bg-gray-50 text-db-anthracite border-gray-200'}">
+                  <div class="text-[10px] font-bold uppercase opacity-80">${WEEKDAYS_SHORT[dObj.getDay()]}</div>
+                  <div class="text-sm font-extrabold">${String(dObj.getDate()).padStart(2, '0')}.${String(dObj.getMonth() + 1).padStart(2, '0')}.</div>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${meta.badgeBg}">${meta.label}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-gray-100 text-gray-700">${ev.code}</span>
+                    ${ev.mod && ev.mod !== '-' ? `<span class="text-[11px] font-semibold text-gray-500">Mod. ${ev.mod}</span>` : ''}
+                    ${hasNote ? '<span class="text-xs" title="Eigene Notiz gespeichert">📝</span>' : ''}
+                  </div>
+                  <div class="text-sm font-bold text-db-anthracite leading-snug">${ev.title}</div>
+                  <div class="text-xs text-gray-500 flex flex-wrap gap-x-3 gap-y-0.5">
+                    ${ev.trainer && ev.trainer !== '-' ? `<span>👤 ${ev.trainer}</span>` : ''}
+                    <span>📍 ${ev.location}</span>
+                  </div>
+                  ${ev.hint ? `<div class="text-[11px] font-medium text-amber-700">⚠️ ${ev.hint}</div>` : ''}
+                </div>
+              </div>
+
+              <div class="self-end sm:self-center shrink-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-db-anthracite hover:text-white transition">
+                  Öffnen
+                </span>
+              </div>
+            </div>
+          `;
+        });
+
+        itemsHtml += `</div>`;
+        section.innerHTML = itemsHtml;
+        container.appendChild(section);
+      });
+    }
+
+    /*************************************************************************
+     * 9. MODAL & .ICS EXPORT LOGIK
+     *************************************************************************/
+    function openEventModal(ev) {
+      state.activeModalEvent = ev;
+      const meta = CAT_META[ev.cat] || CAT_META.theorie;
+      const dObj = parseISODate(ev.date);
+
+      document.getElementById('modalHeader').className = `px-5 py-4 text-white flex items-start justify-between gap-3 ${meta.headerBg}`;
+      document.getElementById('modalBadge').textContent = meta.label;
+      document.getElementById('modalCode').textContent = ev.code;
+      document.getElementById('modalModule').textContent = ev.mod && ev.mod !== '-' ? `Modul ${ev.mod}` : '';
+      document.getElementById('modalTitle').textContent = ev.title;
+      document.getElementById('modalDate').textContent = formatGermanDate(dObj, true);
+      document.getElementById('modalGroups').textContent = ev.groups.includes('ALL') ? 'Alle Teilnehmer / Gruppen' : `Gruppe ${ev.groups.join(', ')}`;
+      document.getElementById('modalTrainer').textContent = ev.trainer || 'Siehe Aushang / Arbeitsplatz';
+      document.getElementById('modalLocation').textContent = ev.location || 'Arbeitsplatz';
+
+      const hintBox = document.getElementById('modalHintBox');
+      if (ev.hint) {
+        hintBox.classList.remove('hidden');
+        document.getElementById('modalHintText').textContent = ev.hint;
+      } else {
+        hintBox.classList.add('hidden');
+      }
+
+      document.getElementById('modalNoteInput').value = state.notes[ev.date] || '';
+
+      const modal = document.getElementById('eventModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEventModal() {
+      const modal = document.getElementById('eventModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.activeModalEvent = null;
+    }
+
+    function generateICSContent(eventsArray) {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DB InfraGO FA ESTW//Ablaufplan Ril 046.2502//DE',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH'
+      ];
+
+      eventsArray.forEach((ev, idx) => {
+        const dtStart = ev.date.replace(/-/g, '');
+        const dObj = parseISODate(ev.date);
+        dObj.setDate(dObj.getDate() + 1);
+        const dtEnd = toISODate(dObj).replace(/-/g, '');
+
+        const summary = `[${ev.code}] ${ev.title}`.replace(/[,;]/g, ' ');
+        const descParts = [
+          ev.mod && ev.mod !== '-' ? `Modul: ${ev.mod}` : '',
+          ev.trainer && ev.trainer !== '-' ? `Trainer: ${ev.trainer}` : '',
+          `Gruppe: ${ev.groups.join(', ')}`,
+          ev.hint ? `Hinweis: ${ev.hint}` : '',
+          state.notes[ev.date] ? `Notiz: ${state.notes[ev.date]}` : ''
+        ].filter(Boolean).join('\\n');
+
+        const loc = (ev.location || '').replace(/[,;]/g, ' ');
+
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:estw-${dtStart}-${idx}@ril0462502.local`);
+        lines.push(`DTSTAMP:20260901T080000Z`);
+        lines.push(`DTSTART;VALUE=DATE:${dtStart}`);
+        lines.push(`DTEND;VALUE=DATE:${dtEnd}`);
+        lines.push(`SUMMARY:${summary}`);
+        lines.push(`DESCRIPTION:${descParts}`);
+        lines.push(`LOCATION:${loc}`);
+        lines.push('END:VEVENT');
+      });
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    function downloadICS(eventsArray, filename) {
+      const content = generateICSContent(eventsArray);
+      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Kalenderdatei "${filename}" heruntergeladen!`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /*************************************************************************
+     * 10. GLOBALER RENDER-UPDATING & EVENT LISTENERS
+     *************************************************************************/
+    function renderAll() {
+      const filtered = getFilteredEvents();
+      document.getElementById('filterCounter').textContent = `${filtered.length} von ${EVENTS.length} Terminen aktiv`;
+
+      renderWeekWidget();
+      renderMonthCalendar();
+      renderAgendaList();
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        const active = btn.dataset.view === viewName;
+        btn.className = active
+          ? 'view-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white text-db-anthracite shadow-sm'
+          : 'view-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-gray-600 hover:text-db-anthracite';
+      });
+
+      document.getElementById('viewWidgetContainer').classList.toggle('hidden', viewName !== 'widget');
+      document.getElementById('viewMonthContainer').classList.toggle('hidden', viewName !== 'month');
+      document.getElementById('viewAgendaContainer').classList.toggle('hidden', viewName !== 'agenda');
+    }
+
+    // Initialize UI & Events on Window Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initMonthSelect();
+
+      // Group Select restore
+      const groupSelect = document.getElementById('groupSelect');
+      groupSelect.value = state.selectedGroup;
+      groupSelect.addEventListener('change', (e) => {
+        state.selectedGroup = e.target.value;
+        localStorage.setItem('estw_group', state.selectedGroup);
+        renderAll();
+        showToast(state.selectedGroup === 'ALL' ? 'Alle Gruppen angezeigt' : `Filter aktiv: Gruppe ${state.selectedGroup}`);
+      });
+
+      // Week Navigation
+      document.getElementById('prevWeekBtn').addEventListener('click', () => {
+        state.weekMonday.setDate(state.weekMonday.getDate() - 7);
+        renderWeekWidget();
+      });
+      document.getElementById('nextWeekBtn').addEventListener('click', () => {
+        state.weekMonday.setDate(state.weekMonday.getDate() + 7);
+        renderWeekWidget();
+      });
+      document.getElementById('todayWeekBtn').addEventListener('click', () => {
+        state.weekMonday = getMondayOfWeek(REAL_TODAY);
+        state.monthYear = { year: REAL_TODAY.getFullYear(), month: REAL_TODAY.getMonth() };
+        renderAll();
+        showToast('Zur aktuellen Kalenderwoche gesprungen');
+      });
+      document.getElementById('jumpStartBtn').addEventListener('click', () => {
+        state.weekMonday = getMondayOfWeek(START_DATE);
+        state.monthYear = { year: 2026, month: 8 };
+        renderAll();
+        showToast('Zum Ausbildungsstart (01.09.2026) gesprungen');
+      });
+
+      // Month Navigation
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        let { year, month } = state.monthYear;
+        month--;
+        if (month < 0) { month = 11; year--; }
+        state.monthYear = { year, month };
+        renderMonthCalendar();
+      });
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        let { year, month } = state.monthYear;
+        month++;
+        if (month > 11) { month = 0; year++; }
+        state.monthYear = { year, month };
+        renderMonthCalendar();
+      });
+      document.getElementById('monthQuickSelect').addEventListener('change', (e) => {
+        const [y, m] = e.target.value.split('-').map(Number);
+        state.monthYear = { year: y, month: m };
+        renderMonthCalendar();
+      });
+
+      // View Tabs
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      // Category Filter Chips
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.selectedCategory = chip.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach(c => {
+            c.classList.remove('ring-2', 'ring-db-anthracite', 'bg-db-anthracite', 'text-white');
+          });
+          chip.classList.add('ring-2', 'ring-db-anthracite');
+          renderAll();
+        });
+      });
+
+      // Search Input
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderAll();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderAll();
+      });
+
+      // Delegated Click on Any Event Card/Chip
+      document.body.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.event-trigger');
+        if (trigger) {
+          const iso = trigger.dataset.iso;
+          const code = trigger.dataset.code;
+          const ev = EVENTS.find(item => item.date === iso && item.code === code) || EVENTS.find(item => item.date === iso);
+          if (ev) openEventModal(ev);
+        }
+      });
+
+      // Modal Controls
+      document.getElementById('closeModalBtn').addEventListener('click', closeEventModal);
+      document.getElementById('eventModal').addEventListener('click', (e) => {
+        if (e.target.id === 'eventModal') closeEventModal();
+      });
+      document.getElementById('saveNoteBtn').addEventListener('click', () => {
+        if (state.activeModalEvent) {
+          const val = document.getElementById('modalNoteInput').value.trim();
+          if (val) {
+            state.notes[state.activeModalEvent.date] = val;
+          } else {
+            delete state.notes[state.activeModalEvent.date];
+          }
+          localStorage.setItem('estw_notes', JSON.stringify(state.notes));
+          renderAll();
+          showToast('Notiz gespeichert');
+        }
+        closeEventModal();
+      });
+      document.getElementById('downloadSingleIcsBtn').addEventListener('click', () => {
+        if (state.activeModalEvent) {
+          downloadICS([state.activeModalEvent], `ESTW_${state.activeModalEvent.date}_${state.activeModalEvent.code.replace(/[^a-zA-Z0-9]/g, '')}.ics`);
+        }
+      });
+
+      // Export All Filtered ICS
+      document.getElementById('exportAllIcsBtn').addEventListener('click', () => {
+        const list = getFilteredEvents();
+        const suffix = state.selectedGroup === 'ALL' ? 'Alle' : `Gr_${state.selectedGroup}`;
+        downloadICS(list, `FA_ESTW_Kalender_2026_2027_${suffix}.ics`);
+      });
+
+      // PWA Install Prompt Handling
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('nativeInstallPromptBox').classList.remove('hidden');
+      });
+
+      document.getElementById('installPwaBtn').addEventListener('click', () => {
+        const m = document.getElementById('installModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('triggerNativeInstallBtn').addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          document.getElementById('installModal').classList.add('hidden');
+        }
+      });
+      const closeInstall = () => {
+        document.getElementById('installModal').classList.add('hidden');
+        document.getElementById('installModal').classList.remove('flex');
+      };
+      document.getElementById('closeInstallModalBtn').addEventListener('click', closeInstall);
+      document.getElementById('closeInstallModalFooterBtn').addEventListener('click', closeInstall);
+
+      // Initial Render
+      renderAll();
+    });
+  </script>
+</body>
+</html>
